@@ -85,8 +85,8 @@
   #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12;transition:opacity .22s ease-out}
   #boot.out{opacity:0;pointer-events:none}
   #boot svg{width:112px;height:auto;overflow:visible}
-  #boot img{width:112px;height:112px;animation:boot-breathe 1.6s ease-in-out infinite}
-  @keyframes boot-breathe{50%{opacity:.55}}
+  #boot .kk{animation:kk-breathe 1.6s ease-in-out infinite}
+  @keyframes kk-breathe{50%{opacity:.55}}
   #boot rect,#boot ellipse{transform-box:fill-box;transform-origin:center}
   #boot .bar{animation:boot-bar .32s cubic-bezier(.3,.7,.4,1) both}
   #boot .pl{animation:boot-plate .28s cubic-bezier(.3,.7,.4,1.3) both}
@@ -107,13 +107,16 @@
   #boot.fail button{font:inherit;font-weight:600;color:#0c0e12;background:#a3e635;border:0;border-radius:12px;min-height:44px;padding:0 28px}
   @media (prefers-reduced-motion:reduce){
     #boot .bar,#boot .pl,#boot .pr,#boot ellipse{animation:none}
+    #boot .kk{animation:none}
     #boot .db{animation:boot-breathe 1.6s ease-in-out infinite}
     @keyframes boot-breathe{50%{opacity:.55}}
   }
 </style>
 <!-- Kalokinesis fork: the brand's mark instead of the barbell. Markup and CSS only, as before. -->
 <div id="boot" aria-hidden="true">
-  <img class="db" src="brand-mark.png" alt="" width="112" height="112">
+  <svg viewBox="0 0 112 112">
+    <image class="kk" href="brand-mark.png" width="112" height="112"/>
+  </svg>
 </div>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>
