@@ -1,0 +1,25 @@
+/* Kalokinesis fork: the "brand" accent (what a new profile wears, and the first swatch in
+   Settings) is the Kalokinesis burgundy instead of openGym's green. Loaded after index.css and
+   only for a page that says data-brand="kalokinesis" (index.html), so nothing here reaches a
+   build without it.
+
+   The mark's own burgundy (#810229) is 2:1 on the dark theme's black: a button in it would sink
+   into the page and a word in it could not be read. So the dark theme fills with a lighter step of
+   the same hue (#cc1f4f: white on it 5.4:1, 3.9:1 against the page, 3.1:1 on a card) and writes
+   in a lighter one still (#ef5f8a: 6.7:1 on the page, 5.4:1 on a card). The light theme can carry
+   the deep shade: #9d0f37 fills (white on it 8.2:1), #8a0c30 writes (8.7:1 on the page).
+
+   Unlike the green it replaces, burgundy is not the colour of "done": the status green and its
+   inks go back to the theme's own. */
+:root[data-brand="kalokinesis"][data-accent="brand"] {
+  --acc:#cc1f4f; --acc-2:#a3123d; --on-acc:#ffffff; --acc-ink:#ef5f8a;
+  --knob-ring:initial; --green:#30d158; --on-green:#ffffff;
+}
+:root[data-brand="kalokinesis"][data-theme="light"][data-accent="brand"] {
+  --acc:#9d0f37; --acc-2:#7d0a2b; --on-acc:#ffffff; --acc-ink:#8a0c30;
+  --green:#34c759; --green-ink:#1a7f37; --win-ink:#1a7f37;
+}
+@media (prefers-contrast: more) {
+  :root[data-brand="kalokinesis"][data-accent="brand"] { --acc-ink:#f58aa6; --green:#4ad968 }
+  :root[data-brand="kalokinesis"][data-theme="light"][data-accent="brand"] { --acc-ink:#6f0826; --green:#008932; --green-ink:#1a7f37; --win-ink:#1a7f37 }
+}
