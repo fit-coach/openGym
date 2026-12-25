@@ -62,13 +62,13 @@
     }, 10000);
   })();
 </script>
-<title>openGym</title>
-<meta name="description" content="Personal gym & body weight tracker">
+<title>Kalokinesis</title>
+<meta name="description" content="Kalokinesis: Twoje plany treningowe">
 <meta name="theme-color" content="#0c0e12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="openGym">
+<meta name="apple-mobile-web-app-title" content="Kalokinesis">
 <!-- use-credentials: browsers fetch the manifest without cookies, even same-origin; behind an auth
      proxy (Authelia, Cloudflare Access, Teleport…) that fetch is a login redirect and the Home Screen
      icon comes out generic. iOS 26 reads the icon from the manifest, so this is where it shows. -->
@@ -85,6 +85,8 @@
   #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12;transition:opacity .22s ease-out}
   #boot.out{opacity:0;pointer-events:none}
   #boot svg{width:112px;height:auto;overflow:visible}
+  #boot img{width:112px;height:112px;animation:boot-breathe 1.6s ease-in-out infinite}
+  @keyframes boot-breathe{50%{opacity:.55}}
   #boot rect,#boot ellipse{transform-box:fill-box;transform-origin:center}
   #boot .bar{animation:boot-bar .32s cubic-bezier(.3,.7,.4,1) both}
   #boot .pl{animation:boot-plate .28s cubic-bezier(.3,.7,.4,1.3) both}
@@ -109,17 +111,9 @@
     @keyframes boot-breathe{50%{opacity:.55}}
   }
 </style>
+<!-- Kalokinesis fork: the brand's mark instead of the barbell. Markup and CSS only, as before. -->
 <div id="boot" aria-hidden="true">
-  <svg viewBox="80 140 352 250">
-    <ellipse cx="256" cy="372" rx="150" ry="9"/>
-    <g class="db" fill="#a3e635">
-      <rect class="bar" x="80" y="242" width="352" height="28"/>
-      <rect class="pl in" x="131" y="169" width="47" height="174"/>
-      <rect class="pr in" x="334" y="169" width="47" height="174"/>
-      <rect class="pl outer" x="80" y="199" width="36" height="114"/>
-      <rect class="pr outer" x="396" y="199" width="36" height="114"/>
-    </g>
-  </svg>
+  <img class="db" src="brand-mark.png" alt="" width="112" height="112">
 </div>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>

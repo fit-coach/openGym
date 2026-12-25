@@ -1,7 +1,7 @@
 {
-  "name": "openGym",
-  "short_name": "openGym",
-  "description": "Personal gym & body weight tracker",
+  "name": "Kalokinesis",
+  "short_name": "Kalokinesis",
+  "description": "Kalokinesis: Twoje plany treningowe",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

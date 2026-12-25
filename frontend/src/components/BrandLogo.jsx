@@ -1,3 +1,5 @@
+import { BRAND, BRANDED } from '../lib/brand.ts'
+
 // The openGym logo, as in assets/logo: the mark (five plain rectangles on a 352×174 grid, square
 // corners, brand green) and the lockup (mark, then "open" plus "Gym" in brand green). Brand colours,
 // not the accent: the accent is the user's, the logo is not. Never mirrored in RTL.
@@ -6,6 +8,8 @@ const RECTS = [[80, 242, 352, 28], [80, 199, 36, 114], [131, 169, 47, 174], [334
 
 /** The mark alone, `height` px high (width follows, 352:174). `color` only for a one-colour use. */
 export function BrandMark({ height = 24, color = '#a3e635', className, style }) {
+  // Kalokinesis fork: the brand's own mark, a picture (public/brand-mark.png), in its own colours.
+  if (BRANDED) return <img className={className} src="brand-mark.png" width={height} height={height} alt="" aria-hidden="true" draggable={false} style={{ flex: 'none', ...style }} />
   return (
     <svg className={className} viewBox="80 169 352 174" width={height * 352 / 174} height={height}
       fill={color} aria-hidden="true" focusable="false" style={{ flex: 'none', ...style }}>
@@ -19,6 +23,12 @@ export function BrandMark({ height = 24, color = '#a3e635', className, style }) 
  * 0.36× above the baseline (opengym-logo-dark.svg). "open" follows the theme (index.css .brand-lockup).
  */
 export default function BrandLogo({ size = 34, as: Tag = 'span', className = '', style }) {
+  if (BRANDED) return (
+    <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>
+      <img className="brand-lockup-img" src="brand-mark.png" alt="" aria-hidden="true" draggable={false} />
+      <span className="brand-lockup-open">{BRAND}</span>
+    </Tag>
+  )
   return (
     <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>
       <svg className="brand-lockup-mark" viewBox="80 169 352 174" aria-hidden="true" focusable="false">

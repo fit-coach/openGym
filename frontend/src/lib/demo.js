@@ -11,4 +11,5 @@
 // lands in a self-hosted bundle.
 export const DEMO = import.meta.env.VITE_DEMO === '1'
 export const DEMO_SEEDED = 'gym_demo_seeded_v1'
-export const REPO = 'https://gitlab.com/DuarteSantos8/opengym'
+// Kalokinesis fork: a modified version run as a service has to offer its own source (AGPL 13).
+export const REPO = import.meta.env?.VITE_REPO || 'https://gitlab.com/DuarteSantos8/opengym'

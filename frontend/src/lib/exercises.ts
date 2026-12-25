@@ -3,6 +3,7 @@ import MUSCLE_MAP from './exercise-muscle-map.json' with { type: 'json' }
 import V13_IDS from './catalogue-v13-ids.json' with { type: 'json' }
 import { t, getVersion, exerciseNameSearchText, bindOwnExercise } from './i18n-core.ts'
 import { exerciseAliases, aliasSnapshot } from './exercise-aliases.js'
+import { initOwnMedia } from './own-media.ts'
 import type { State, WeightUnit } from '../types/model.ts'
 import type { CatalogueExercise, ExOrId, Exercise } from '../types/library.ts'
 
@@ -35,6 +36,8 @@ const catalogueExercise = (ex: CatalogueExercise): CatalogueExercise => {
 }
 
 export const CATALOGUE: CatalogueExercise[] = EXDB.map(catalogueExercise)
+// Kalokinesis fork: the server's own pictures instead of the catalogue's (lib/own-media.ts).
+initOwnMedia(CATALOGUE)
 
 // The generated dataset already supplies secondary muscles for most exercises. Keep the
 // handful of conservative catalogue additions that are useful to the muscle map here so a
