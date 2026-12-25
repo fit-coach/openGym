@@ -31,6 +31,8 @@ concurrency:
 
 jobs:
   build:
+    # Kalokinesis fork: upstream's demo site and iPhone build are not this fork's to run.
+    if: github.repository == 'DuarteSantos8/openGym'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
