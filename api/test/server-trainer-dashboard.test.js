@@ -424,3 +424,19 @@ test('trainer and gym list views record bodyweight access in the sharing log', a
   assert.ok(lg.some(e => e.ev === 'access' && e.cat === 'bodyweight' && e.actor.kind === 'trainer' && e.actor.name === 'Marco'));
   assert.ok(lg.some(e => e.ev === 'access' && e.cat === 'bodyweight' && e.actor.kind === 'lead' && e.actor.name === 'Lena'));
 });
+
+// Kalokinesis fork: a note saved through PUT /api/data flags the member until the trainer opens them.
+test('a new note flags the member until the trainer opens them', async t => {
+  const h = await start(t);
+  await connected(h, { metrics: 'view', workouts: 'view', notes: 'view' });
+  const flag = async () => (await h.call('u_marco', 'GET', '/api/trainer/members')).body.members[0].summary.flags.find(f => f.kind === 'note');
+  assert.equal(await flag(), undefined, 'notes from before are not news');
+  const state = h.state('u_lea');
+  state.workouts[0].entries[0].note = 'shoulder pinched';
+  assert.equal((await h.call('u_lea', 'PUT', '/api/data', { state, baseRev: state._rev })).status, 200);
+  assert.equal((await flag()).n, 1);
+  const d = (await h.call('u_marco', 'GET', '/api/trainer/member?id=u_lea')).body;
+  assert.deepEqual(d.newNotes, [{ d: daysAgo(1), workoutId: 'w1' }]);
+  assert.equal(d.workouts.list[0].entries[0].note, 'shoulder pinched');
+  assert.equal(await flag(), undefined);
+});

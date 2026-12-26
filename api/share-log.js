@@ -105,6 +105,22 @@ export function createShareLog({ dir, maxEntries = 5000, keepDays = 365, undoDay
       if (u) { u.undoneAt = now(); write(uid, doc); }
       return u || null;
     },
+    /* Kalokinesis fork: which of the member's notes are news to which trainer (trainers/client-notes.js).
+     * Fingerprints and times only, never the words. */
+    notes(uid) { const n = read(uid).notes; return { items: n?.items || [], seen: n?.seen || {} }; },
+    addNotes(uid, rows) {
+      const doc = read(uid), n = doc.notes || { items: [], seen: {} };
+      const again = new Set(rows.map(r => r.k));
+      n.items = [...n.items.filter(i => !again.has(i.k)), ...rows.map(r => ({ ...r, at: now() }))].slice(-300);
+      doc.notes = n;
+      write(uid, doc);
+    },
+    notesSeen(uid, trainerId) {
+      const doc = read(uid);
+      if (!doc.notes) return;
+      doc.notes.seen = { ...doc.notes.seen, [trainerId]: now() };
+      write(uid, doc);
+    },
     /** Account deleted: the member's own log goes with them. */
     remove(uid) {
       cache.delete(uid);
@@ -120,6 +136,7 @@ export function createShareLog({ dir, maxEntries = 5000, keepDays = 365, undoDay
             if (e[k]?.id === actorId && e[k].kind !== 'self') { e[k] = { kind: e[k].kind, id: null, name: '' }; changed = true; }
           }
         }
+        if (doc.notes?.seen?.[actorId]) { delete doc.notes.seen[actorId]; changed = true; }
         if (changed) write(uid, doc);
       }
     }

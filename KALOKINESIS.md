@@ -23,6 +23,7 @@ changed here is a line to merge again.
 | 2026-12-26 | Upstream's translation tests leave the fork's own exercises and renamed Polish names out. | `scripts/catalogue/fork-own.mjs`, `i18n-parity.test.mjs`, `frontend/src/lib/exercise-names.test.js`, `i18n-ja.test.js` |
 | 2026-12-26 | `exercise-media/` is served to signed-in people only (guests see no pictures). The video of "glute bridge walk" belongs to 3561, "glute bridge march". | `api/server.js` (`/api/media-gate`), `web/nginx.conf.template`, `lib/own-media.ts`, `store/useStore.js` |
 | 2026-12-26 | Polish descriptions and steps for every catalogue exercise that has English text (machine translated). | `catalogue/i18n/pl.json` and the generated packs |
+| 2026-12-26 | A member's new note (on an exercise, a set, a workout or a day) sends their trainer a push and flags the member in the dashboard until the trainer opens them. Notes start at "See" on the consent screen, and a set's own note is part of what the trainer sees. | `api/trainers/client-notes.js`, `api/share-log.js`, `api/server.js`, `api/trainers/` (`dashboard-routes.js`, `projections.js`, `scopes.js`), `frontend/src/lib/` (`sharing-scopes.js`, `trainer-api.js`), `views/Trainer.jsx`, `components/TrainerMember.jsx` |
 
 ## Working on it
 

@@ -119,8 +119,9 @@ export function summarize(S, levels, { today, inactiveDays = 7, pending = 0 } = 
 
 /* ---------- the detail ---------- */
 const SET_KEYS = ['w', 'r', 'done', 'phase', 'warmup', 'rpe', 'rir', 't', 'dist', 'kind'];
-function cleanSet(s) {
+function cleanSet(s, notes) {
   const o = {};
+  if (notes && typeof s.note === 'string' && s.note.trim()) o.note = str(s.note, 140); // Kalokinesis fork: a set's own note
   for (const k of SET_KEYS) if (s[k] !== undefined && (typeof s[k] !== 'object' || s[k] === null)) o[k] = s[k];
   if (s.sides && typeof s.sides === 'object') {
     o.sides = {};
@@ -132,7 +133,7 @@ const byOf = b => (b && typeof b === 'object' && b.kind === 'trainer' ? { kind: 
 /** A workout without media, photos and (unless notes are shared) notes. */
 export function cleanWorkout(w, { notes = false } = {}) {
   const entries = entriesOf(w).map(e => ({
-    id: e.id, sets: e.sets.map(cleanSet),
+    id: e.id, sets: e.sets.map(s => cleanSet(s, notes)),
     ...(e.topW ? { topW: e.topW } : {}), ...(e.sg ? { sg: e.sg } : {}),
     ...(notes && typeof e.note === 'string' && e.note ? { note: str(e.note, 500) } : {}),
   }));

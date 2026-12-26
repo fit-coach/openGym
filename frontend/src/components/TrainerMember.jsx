@@ -96,15 +96,25 @@ function bestSet(e) {
   return best
 }
 
+// Kalokinesis fork: a workout with a note says so while it is closed, and opens itself while the
+// note is new. A set's note is numbered like the app numbers sets: warm-ups do not count.
+const hasNote = w => !!w.note || w.entries.some(e => e.note || (e.sets || []).some(s => s.note))
+const isWarm = s => s.phase === 'warmup' || s.warmup
+const setNotes = e => (e.sets || []).map((s, i, all) => s.note && { at: i, text: s.note, label: isWarm(s) ? t('Warm-up') : t('Set {0}', all.slice(0, i + 1).filter(x => !isWarm(x)).length) }).filter(Boolean)
+
 function WorkoutCard({ w, d, comments, onComment, onEdit }) {
-  const [open, setOpen] = useState(false)
+  const isNew = (d.newNotes || []).some(n => n.workoutId === String(w.id))
+  const [open, setOpen] = useState(isNew)
   const mine = comments.filter(c => c.workoutId === String(w.id))
   return <div className="tr-card tr-wo">
     <button className="tr-wo-h" onClick={() => setOpen(!open)} aria-expanded={open}>
       <span className="tr-wo-d">{fmtDate(w.d)}</span>
       <span className="tr-wo-n">{w.name || t('Workout')}</span>
       <span className="tr-wo-m">{[w.mins ? t('{0} min', w.mins) : null, w.volume ? `${fmtNum(w.volume)} ${d.unit}` : null, t('{0} sets', w.sets)].filter(Boolean).join(' · ')}</span>
-      {w.prs?.length > 0 && <span className="tr-pill good"><Icon name="trophy" />{t('PRs: {0}', w.prs.length)}</span>}
+      {(w.prs?.length > 0 || hasNote(w)) && <span className="tr-flags" style={{ gridArea: 'p' }}>
+        {w.prs?.length > 0 && <span className="tr-pill good"><Icon name="trophy" />{t('PRs: {0}', w.prs.length)}</span>}
+        {hasNote(w) && <span className={'tr-pill ' + (isNew ? 'warn' : 'info')}><Icon name="note" />{isNew ? `${t('New')} · ${t('Note')}` : t('Note')}</span>}
+      </span>}
       <Icon name={open ? 'chevronUp' : 'chevronDown'} className="tr-wo-c" />
     </button>
     {open && <div className="tr-wo-b">
@@ -112,6 +122,7 @@ function WorkoutCard({ w, d, comments, onComment, onEdit }) {
         <span className="tr-line-t">{exName(e.id, d.customEx)}{w.prs?.includes(String(e.id)) && <Icon name="trophy" className="tr-pr" />}</span>
         <span className="tr-line-v">{b ? isoRun(`${fmtNum(b.w)} × ${b.r}`) : '–'} <span className="muted">{t('{0} sets', e.sets.filter(s => s.done && s.phase !== 'warmup' && !s.warmup).length)}</span></span>
         {e.note && <span className="tr-note">{e.note}</span>}
+        {setNotes(e).map(n => <span key={n.at} className="tr-note">{n.label}: {n.text}</span>)}
       </div> })}
       {w.note && <p className="tr-note">{w.note}</p>}
     </div>}
@@ -227,7 +238,8 @@ export default function TrainerMember({ d, onBack, onComment, onEdit, onLog, onA
     shared.has('notes') && { value: 'notes', label: t('Notes') },
     !preview && { value: 'activity', label: t('You') },
   ].filter(Boolean), [shared, preview])
-  const [tab, setTab] = useState('overview')
+  // Kalokinesis fork: with a new note waiting, start where it is.
+  const [tab, setTab] = useState(() => (d.newNotes?.some(n => n.workoutId) ? 'workouts' : d.newNotes?.length ? 'notes' : 'overview'))
   useEffect(() => { if (!tabs.some(x => x.value === tab)) setTab('overview') }, [tabs])
   const notShared = CATEGORY_IDS.filter(c => !shared.has(c))
   const levels = d.levels || {}
