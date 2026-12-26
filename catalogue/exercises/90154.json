@@ -1,0 +1,16 @@
+{
+  "id": "90154",
+  "name": "skłon i przeprost w klęku wykrocznym",
+  "bodyPart": "upper legs",
+  "equipment": "body weight",
+  "target": "hip flexors",
+  "secondaryMuscles": [
+    "hamstrings",
+    "quadriceps",
+    "abdominals"
+  ],
+  "category": "mobility",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

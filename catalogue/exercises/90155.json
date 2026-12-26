@@ -1,0 +1,15 @@
+{
+  "id": "90155",
+  "name": "elephant walk",
+  "bodyPart": "upper legs",
+  "equipment": "body weight",
+  "target": "hamstrings",
+  "secondaryMuscles": [
+    "calves",
+    "glutes"
+  ],
+  "category": "mobility",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}
