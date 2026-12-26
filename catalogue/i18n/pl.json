@@ -338,7 +338,15 @@
     "name": "skręty tułowia na wyciągu v. 3"
   },
   "1070": {
-    "name": "uginanie ramion z TRX"
+    "name": "uginanie ramion z TRX",
+    "description": "Odchylony do tyłu przyciągasz się do uchwytów, uginając ręce. Pracują bicepsy.",
+    "instructions": [
+      "Chwyć uchwyty i odchyl się do tyłu z wyprostowanymi rękami.",
+      "Utrzymuj ciało w linii prostej.",
+      "Ugnij łokcie, aby się podciągnąć.",
+      "Napnij bicepsy.",
+      "Powoli wróć."
+    ]
   },
   "1071": {
     "name": "wiosłowanie odwrócone z ugiętymi kolanami na pasach"
@@ -839,7 +847,15 @@
     "name": "wiosłowanie na wyciągu w siadzie (łamany uchwyt)"
   },
   "1241": {
-    "name": "bird dog"
+    "name": "bird dog",
+    "description": "Z klęku podpartego prostujesz przeciwną rękę i nogę. Buduje kontrolę tułowia i stabilność pleców.",
+    "instructions": [
+      "Ustaw się w klęku podpartym, z dłońmi pod barkami i kolanami pod biodrami.",
+      "Wyciągnij prawą rękę do przodu, a lewą nogę do tyłu.",
+      "Utrzymuj biodra poziomo, a plecy płasko.",
+      "Zatrzymaj na chwilę i wróć.",
+      "Powtórz na drugą stronę i ćwicz naprzemiennie."
+    ]
   },
   "1242": {
     "name": "spięcia brzucha (na bosu)"
@@ -1911,7 +1927,8 @@
       "Ugnij lekko kolana i z siłą uderz piłką lekarską o podłogę przed sobą.",
       "Uderzając piłką o podłogę, użyj całego ciała do generowania siły, w tym barków i tułowia.",
       "Złap piłkę po odbiciu i powtórz zadaną liczbę powtórzeń."
-    ]
+    ],
+    "description": "Unieś piłkę lekarską nad głowę i mocno rzuć nią o podłogę. Buduje moc całego ciała, angażuje najszersze grzbietu, tułów i barki."
   },
   "1355": {
     "name": "jedna ręka przy ścianie",
@@ -2363,7 +2380,8 @@
       "Powinieneś poczuć rozciąganie mięśnia łydki.",
       "Przytrzymaj rozciąganie przez 20-30 sekund.",
       "Powtórz na drugą nogę."
-    ]
+    ],
+    "description": "Stań przodem do ściany i cofnij jedną stopę, trzymając piętę na podłodze. Rozciąga łydkę nogi zakrocznej."
   },
   "1399": {
     "name": "pompki na poręczach na ławce z podłogi",
@@ -3068,7 +3086,8 @@
       "Kontynuuj opuszczanie, aż uda będą równoległe do podłogi lub tak daleko, jak jesteś w stanie wygodnie zejść.",
       "Zatrzymaj się na chwilę, a następnie odepchnij się przez pięty, aby wrócić do pozycji wyjściowej.",
       "Powtórz zadaną liczbę powtórzeń."
-    ]
+    ],
+    "description": "Przysiad, w którym kolana wędrują daleko w przód, a tułów odchyla się do tyłu. Izoluje czworogłowe z samym ciężarem ciała."
   },
   "1490": {
     "name": "wspięcia na palce stojąc (na schodach)",
@@ -3424,7 +3443,15 @@
     "name": "przysiad hack jednonóż na suwnicy"
   },
   "1580": {
-    "name": "przysiad z rękami za głową"
+    "name": "przysiad z rękami za głową",
+    "description": "Przysiad bez obciążenia z dłońmi za głową. Utrzymuje otwartą klatkę i buduje siłę nóg.",
+    "instructions": [
+      "Stań ze stopami na szerokość barków i załóż dłonie za głowę.",
+      "Ściągnij łokcie do tyłu i trzymaj klatkę wysoko.",
+      "Cofnij biodra i ugnij kolana, schodząc w dół.",
+      "Zejdź, aż uda będą mniej więcej równolegle do podłogi.",
+      "Wstań, naciskając piętami."
+    ]
   },
   "1581": {
     "name": "wykrok w tył z masą ciała"
@@ -3454,7 +3481,8 @@
       "Ugnij prawe kolano i opuść ciało w dół, trzymając lewą nogę prostą.",
       "Oprzyj ręce na prawym udzie dla wsparcia.",
       "Przytrzymaj rozciągnięcie przez 20-30 sekund, a następnie zmień strony i powtórz."
-    ]
+    ],
+    "description": "Rozciąganie w pozycji wykroku na biodra i uda, także ich tył. Często stosowane przez biegaczy."
   },
   "1586": {
     "name": "uginanie nogi jednonóż w siadzie na maszynie"
@@ -3518,7 +3546,15 @@
     ]
   },
   "1600": {
-    "name": "skok w dal z miejsca"
+    "name": "skok w dal z miejsca",
+    "description": "Skok w dal z pozycji stojącej. Buduje moc bioder i nóg.",
+    "instructions": [
+      "Stań ze stopami na szerokość barków przy wyraźnej linii startu.",
+      "Zamachnij rękami do tyłu i ugnij kolana.",
+      "Zamachnij rękami w przód i skocz jak najdalej.",
+      "Wyląduj na obu stopach z ugiętymi kolanami, amortyzując lądowanie.",
+      "Wróć na start i powtórz."
+    ]
   },
   "1601": {
     "name": "napinanie i rozluźnianie tylnej grupy uda na prostej nodze na piłce gimnastycznej"
@@ -5687,7 +5723,15 @@
     "name": "rozciąganie barku z sięgnięciem w górę"
   },
   "1984": {
-    "name": "rozciąganie stożka rotatorów"
+    "name": "rozciąganie stożka rotatorów",
+    "description": "Rozciąganie nakierowane na małe mięśnie stabilizujące staw barkowy.",
+    "instructions": [
+      "Stań prosto i przełóż jedną rękę przed klatką na wysokości piersi.",
+      "Drugą dłonią chwyć ją tuż nad łokciem i przyciągaj, aż poczujesz rozciąganie z tyłu barku.",
+      "Trzymaj łopatkę nisko i rozluźnioną.",
+      "Wytrzymaj 20-30 sekund; ma delikatnie ciągnąć, nie boleć.",
+      "Powoli puść i powtórz, zmieniając strony, jeśli rozciągasz jednostronnie."
+    ]
   },
   "1985": {
     "name": "rozciąganie rotatorów z łokciem na zewnątrz"
@@ -8085,7 +8129,15 @@
     ]
   },
   "3021": {
-    "name": "pompka łopatkowa"
+    "name": "pompka łopatkowa",
+    "description": "Pompka samymi łopatkami: rozsuwasz je i ściągasz. Wzmacnia mięsień zębaty przedni i górę pleców.",
+    "instructions": [
+      "Zacznij w wysokim podporze, z dłońmi pod barkami i ciałem w linii prostej.",
+      "Przez całą serię trzymaj łokcie wyprostowane.",
+      "Pozwól klatce opaść między łopatki, które zbliżają się do siebie.",
+      "Odepchnij się od podłogi, rozsuwając łopatki i lekko zaokrąglając górę pleców.",
+      "Wykonaj zaplanowaną liczbę powtórzeń."
+    ]
   },
   "3023": {
     "name": "rotacja wewnętrzna biodra w leżeniu z gumą v. 2"
@@ -9938,7 +9990,8 @@
       "Opuść stopę z powrotem na podłogę i powtórz ruch drugą nogą.",
       "Kontynuuj naprzemienne ćwiczenie nóg w ruchu marszowym, utrzymując pozycję mostu.",
       "Powtórz zalecaną liczbę razy."
-    ]
+    ],
+    "description": "Mostek biodrowy utrzymywany w górze z naprzemiennym unoszeniem kolan jak w marszu. Ćwiczy pośladki i stabilność tułowia."
   },
   "3562": {
     "name": "mostek biodrowy ze sztangą z oparciem obu nóg na ławce (mężczyzna)",
@@ -10027,7 +10080,8 @@
       "Odepchnij się prawą stopą i wyskocz w powietrze, zmieniając ustawienie stóp w trakcie skoku.",
       "Wyląduj miękko z lewą stopą do przodu i natychmiast obniż ciało do pozycji wypadu.",
       "Kontynuuj naprzemienne wypady i wyskoki przez zadaną liczbę powtórzeń."
-    ]
+    ],
+    "description": "Wykrok, po którym wyskakujesz i zmieniasz nogi w powietrzu. Buduje moc nóg i podnosi tętno."
   },
   "3583": {
     "name": "mostek jednonóż ze zgięciem biodra"
@@ -10905,7 +10959,16 @@
     "name": "skok w dal z gumą oporową"
   },
   "3863": {
-    "name": "bułgarski przysiad"
+    "name": "bułgarski przysiad",
+    "description": "Przysiad na jednej nodze z tylną stopą opartą wyżej. Buduje siłę i równowagę każdej nogi osobno.",
+    "instructions": [
+      "Stań tyłem do ławki i oprzyj na niej grzbiet jednej stopy.",
+      "Zejdź w przysiad wykroczny, aż przednie udo będzie mniej więcej równolegle do podłogi.",
+      "Wstań, naciskając przednią stopą.",
+      "W górze zatrzymaj kontrolę i zacznij kolejne powtórzenie.",
+      "Trzymaj tułów wyprostowany, a przednie kolano stabilne.",
+      "Po wszystkich powtórzeniach zmień nogę."
+    ]
   },
   "3864": {
     "name": "burpee z kettlebellem"
@@ -11389,7 +11452,15 @@
     "name": "hip thrust z gumą oporową"
   },
   "4051": {
-    "name": "unoszenie nogi w leżeniu na boku"
+    "name": "unoszenie nogi w leżeniu na boku",
+    "description": "Leżąc na boku, unosisz górną nogę. Pracują boczna część biodra i pośladki.",
+    "instructions": [
+      "Połóż się na boku z nogami jedna na drugiej i podpartą głową.",
+      "Trzymaj biodra jedno nad drugim i napięty tułów.",
+      "Unieś górną nogę z palcami skierowanymi do przodu.",
+      "Zatrzymaj w górze.",
+      "Powoli opuść, dokończ powtórzenia i zmień stronę."
+    ]
   },
   "4052": {
     "name": "liny bojowe w półklęku"
@@ -12697,7 +12768,16 @@
     "name": "sięgnięcie z pchnięciem"
   },
   "4557": {
-    "name": "rozciąganie kanapowe"
+    "name": "rozciąganie kanapowe",
+    "description": "Głębokie rozciąganie w klęku z uniesioną tylną stopą, na uda i zginacze bioder.",
+    "instructions": [
+      "Uklęknij tyłem do ściany lub kanapy, opierając o nią jeden goleń.",
+      "Drugą stopę postaw płasko z przodu, jak w wykroku.",
+      "Napnij pośladek i podwiń miednicę.",
+      "Unieś tułów do pionu, aż poczujesz rozciąganie z przodu uda nogi zakrocznej.",
+      "Wytrzymaj 30-60 sekund.",
+      "Zmień nogę."
+    ]
   },
   "4558": {
     "name": "przejście z pozycji dziecka do kobry"
@@ -12766,7 +12846,16 @@
     "name": "wejście na step z masą ciała"
   },
   "4580": {
-    "name": "rozciąganie kot krowa"
+    "name": "rozciąganie kot krowa",
+    "description": "Łagodny, płynny ruch kręgosłupa między wygięciem a zaokrągleniem pleców, który go rozluźnia.",
+    "instructions": [
+      "Ustaw się w klęku podpartym, z dłońmi pod barkami i kolanami pod biodrami.",
+      "Z wdechem opuść brzuch, unosząc klatkę i kość ogonową (krowa).",
+      "Z wydechem zaokrąglij plecy ku sufitowi (kot).",
+      "Przyciągnij brodę i wciągnij brzuch.",
+      "Powoli przechodź między obiema pozycjami.",
+      "Powtórz przez 10-12 oddechów."
+    ]
   },
   "4581": {
     "name": "blok bokserski"
@@ -13033,7 +13122,15 @@
     "name": "odwrotna hiperekstensja jednonóż z gumą"
   },
   "4702": {
-    "name": "naprzemienny superman"
+    "name": "naprzemienny superman",
+    "description": "W leżeniu przodem unosisz przeciwną rękę i nogę, wzmacniając lędźwie i pośladki.",
+    "instructions": [
+      "Połóż się przodem z rękami wyciągniętymi przed siebie.",
+      "Unieś jednocześnie jedną rękę i przeciwną nogę.",
+      "Przytrzymaj przez sekundę.",
+      "Opuść i zmień stronę.",
+      "Trzymaj szyję w pozycji neutralnej i ruszaj się z kontrolą."
+    ]
   },
   "4703": {
     "name": "pełny przysiad z wyciskaniem nad głowę z masą ciała (wersja 2)"
@@ -14038,7 +14135,15 @@
     "name": "naprzemienne rozpiętki jednorącz z hantlem"
   },
   "5099": {
-    "name": "jednostronny spacer farmera z kettlebellem"
+    "name": "jednostronny spacer farmera z kettlebellem",
+    "description": "Marsz z kettlebellem w jednej ręce. Buduje chwyt i wymaga mocnego tułowia, żeby iść prosto.",
+    "instructions": [
+      "Podnieś kettlebell jedną ręką i stań prosto.",
+      "Napnij tułów i utrzymuj barki na równej wysokości.",
+      "Idź równym krokiem, nie przechylając się w obciążoną stronę.",
+      "Idź przez zaplanowany dystans lub czas.",
+      "Zmień rękę i powtórz."
+    ]
   },
   "5101": {
     "name": "power clean z jednym hantlem"
@@ -16559,7 +16664,15 @@
     "name": "face pull podchwytem stojąc (z ręcznikami)"
   },
   "7746": {
-    "name": "nordic curl"
+    "name": "nordic curl",
+    "description": "Klęcząc z unieruchomionymi stopami, powoli opuszczasz ciało do przodu. Wymagające wzmacnianie tyłu ud.",
+    "instructions": [
+      "Uklęknij na macie z mocno przytrzymanymi kostkami.",
+      "Utrzymuj ciało w linii prostej od kolan po głowę.",
+      "Opuszczaj się do przodu najwolniej, jak potrafisz.",
+      "Na dole zamortyzuj dłońmi.",
+      "Odepchnij się z powrotem i powtórz."
+    ]
   },
   "7747": {
     "name": "unoszenie ramion w w z hantlami leżąc przodem"
@@ -17456,7 +17569,16 @@
     "name": "izometryczne prostowanie kciuka z gumą"
   },
   "9999": {
-    "name": "deska z klepaniem kolan"
+    "name": "deska z klepaniem kolan",
+    "description": "Deska z naprzemiennym dotykaniem kolanami podłogi. Ćwiczy brzuch i opieranie się rotacji.",
+    "instructions": [
+      "Zacznij w desce na przedramionach lub w wysokim podporze.",
+      "Napnij tułów.",
+      "Delikatnie opuść jedno kolano w stronę podłogi.",
+      "Wróć i zmień stronę.",
+      "Utrzymuj biodra poziomo.",
+      "Oddychaj równomiernie."
+    ]
   },
   "10003": {
     "name": "dorsifleksja stopy w siadzie na podłodze z gumą"
@@ -18515,7 +18637,15 @@
     "name": "hiperekstensja z talerzem z obciążeniem v. 2"
   },
   "11374": {
-    "name": "rozciąganie sleeper stretch"
+    "name": "rozciąganie sleeper stretch",
+    "description": "Rozciąganie w leżeniu na boku, które otwiera tył barku. Pomaga utrzymać swobodną rotację wewnętrzną.",
+    "instructions": [
+      "Połóż się na boku z dolną ręką przed sobą, z łokciem ugiętym pod kątem 90 stopni.",
+      "Trzymaj bark ustawiony pionowo nad drugim, a ramię na wysokości klatki.",
+      "Górną dłonią delikatnie dociskaj dolne przedramię w stronę podłogi.",
+      "Zatrzymaj się, gdy poczujesz łagodne rozciąganie z tyłu barku.",
+      "Wytrzymaj 20-30 sekund, potem zmień stronę."
+    ]
   },
   "11383": {
     "name": "rozciąganie prostowników nadgarstka"
@@ -21202,7 +21332,8 @@
       "Napnij mięśnie brzucha i opuść ciało w kierunku podłogi, trzymając łokcie blisko tułowia.",
       "Wypchnij się przez dłonie, prostując ramiona, aby wrócić do pozycji wyjściowej.",
       "Powtórz zalecaną liczbę powtórzeń."
-    ]
+    ],
+    "description": "Pompka z dłońmi ustawionymi blisko siebie pod klatką. Przenosi większą część obciążenia na triceps."
   },
   "0260": {
     "name": "kokony",
@@ -21298,7 +21429,8 @@
       "Zatrzymaj się na chwilę, a następnie wróć do pozycji wyjściowej.",
       "Powtórz ruch lewym ramieniem i prawą nogą.",
       "Kontynuuj zmianę stron przez zalecaną liczbę powtórzeń."
-    ]
+    ],
+    "description": "Ćwiczenie tułowia, w którym prostujesz przeciwną rękę i nogę, trzymając odcinek lędźwiowy dociśnięty do podłogi. Buduje stabilność brzucha."
   },
   "0277": {
     "name": "spięcia brzucha na ławce skośnej głową w dół",
@@ -21344,7 +21476,8 @@
       "Opuść klatkę piersiową w kierunku diamentu utworzonego przez dłonie, trzymając łokcie blisko ciała.",
       "Zatrzymaj się na chwilę w dolnej pozycji, a następnie wypchnij się z powrotem do pozycji wyjściowej.",
       "Powtórz zalecaną liczbę powtórzeń."
-    ]
+    ],
+    "description": "Pompka z dłońmi ułożonymi w romb pod klatką. Mocno angażuje triceps."
   },
   "0284": {
     "name": "wspięcia na palce osioł",
@@ -23080,7 +23213,16 @@
     "name": "rozciąganie szyi przód i tył"
   },
   "0463": {
-    "name": "deska przodem"
+    "name": "deska przodem",
+    "description": "Klasyczna deska na przedramionach. Utrzymanie prostej linii od głowy do pięt buduje wytrzymałość i stabilność tułowia.",
+    "instructions": [
+      "Połóż się przodem i oprzyj na przedramionach, z łokciami pod barkami.",
+      "Unieś biodra i kolana nad podłogę, opierając się na palcach stóp.",
+      "Utrzymuj ciało w prostej linii od głowy do pięt.",
+      "Napnij brzuch i pośladki.",
+      "Wytrzymaj 20-60 sekund, spokojnie oddychając.",
+      "Nie pozwól, by biodra opadły ani wypięły się w górę."
+    ]
   },
   "0464": {
     "name": "deska przodem ze skrętem",
@@ -23218,7 +23360,16 @@
     "name": "mostek biodrowy v. 2"
   },
   "0486": {
-    "name": "mostek biodrowy"
+    "name": "mostek biodrowy",
+    "description": "Unoszenie bioder nad podłogę z leżenia. Buduje pośladki i tył ud.",
+    "instructions": [
+      "Połóż się na plecach z ugiętymi kolanami i stopami płasko na podłodze.",
+      "Ułóż ręce wzdłuż tułowia.",
+      "Wypchnij biodra w górę, naciskając piętami.",
+      "W górze napnij pośladki.",
+      "Powoli opuść biodra.",
+      "Trzymaj żebra w dole, a szyję rozluźnioną."
+    ]
   },
   "0487": {
     "name": "spięcia brzucha z unoszeniem bioder"
@@ -24841,7 +24992,8 @@
       "Trzymając nogi proste, powoli unieś je przed sobą, aż będą równoległe do podłogi.",
       "Zatrzymaj się na chwilę na górze, a następnie powoli opuść nogi z powrotem do pozycji wyjściowej.",
       "Powtórz zalecaną liczbę razy."
-    ]
+    ],
+    "description": "Siedząc na ławce, unosisz i opuszczasz nogi. Pracują dolna część brzucha i zginacze bioder."
   },
   "0690": {
     "name": "rozciąganie dolnej części pleców w siadzie",
@@ -25592,7 +25744,8 @@
       "Opuść ciało tak nisko, jak możesz, zachowując kontrolę i napięcie w mięśniach brzucha.",
       "Zatrzymaj się na chwilę na dole, a następnie powoli unieś ciało z powrotem do pozycji wyjściowej.",
       "Powtórz zgodnie z żądaną liczbą powtórzeń."
-    ]
+    ],
+    "description": "Fallout na taśmach TRX: pochylasz się do przodu i opuszczasz ciało z wyprostowanymi rękami. Buduje siłę mięśni głębokich brzucha."
   },
   "0806": {
     "name": "pompka na zawieszeniu",
@@ -26074,7 +26227,16 @@
     ]
   },
   "0867": {
-    "name": "odwrócona deska"
+    "name": "odwrócona deska",
+    "description": "Deska przodem do góry, z podparciem na dłoniach i piętach. Wzmacnia tylną stronę ciała i otwiera klatkę piersiową.",
+    "instructions": [
+      "Usiądź na podłodze z wyprostowanymi nogami i dłońmi za biodrami, palcami do przodu.",
+      "Naciśnij dłońmi i piętami, aby unieść biodra.",
+      "Wyprostuj ciało od głowy do pięt.",
+      "Napnij pośladki i trzymaj barki z dala od uszu.",
+      "Wytrzymaj 20-45 sekund.",
+      "Opuść biodra z kontrolą."
+    ]
   },
   "0868": {
     "name": "uginanie ramion na wyciągu",
@@ -26459,7 +26621,8 @@
       "Utrzymaj wyprostowaną pozycję przez kilka sekund, skupiając się na utrzymaniu napięcia w mięśniach brzucha.",
       "Powoli przyciągnij dłonie z powrotem do klatki piersiowej, opierając się naciągowi taśmy.",
       "Powtórz zalecaną liczbę razy."
-    ]
+    ],
+    "description": "Pallof press z gumą zaczepioną z boku: wypychasz ręce przed siebie i przytrzymujesz. Uczy tułów opierać się rotacji."
   },
   "0980": {
     "name": "wyprost biodra w opadzie tułowia z gumą",
