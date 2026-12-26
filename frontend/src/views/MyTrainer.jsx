@@ -18,6 +18,7 @@ import { confirmSheet } from '../sheets.jsx'
 import { Section, Row, SelectRow, Button, TextField } from '../components/ui.jsx'
 import Icon from '../components/Icon.jsx'
 import { getInbox, answerItem, markSeen, undoChange, previewGrant, changeLines, trainerError } from '../lib/trainer-api.js'
+import { isClient } from '../lib/client-view.ts'
 import { noticeText } from '../lib/trainer-notice-text.js'
 import TrainerMember from '../components/TrainerMember.jsx'
 
@@ -155,6 +156,11 @@ export default function MyTrainerPage() {
   const [busy, setBusy] = useState(false)
   const autoChecked = useRef(false)
 
+  // Kalokinesis fork: a client sees who their trainer is; the switches and the log are under Details.
+  const client = useStore(s => isClient(s.user, s.config))
+  const [details, setDetails] = useState(false)
+  const short = client && !details
+
   const [inbox, setInbox] = useState(null)
   const load = () => {
     getSharing().then(r => { setD(r); setErr(null) }).catch(e => setErr(sharingError(e)))
@@ -225,49 +231,56 @@ export default function MyTrainerPage() {
   if (err && !d) return <Section footer={err}><Row icon="reset" title={t('Try again')} onClick={load} accessory="chevron" /></Section>
   if (!d) return <div className="muted small" style={{ padding: 16 }}>{t('Loading…')}</div>
 
-  const open = (inbox?.items || []).filter(i => i.status === 'open')
+  const waiting = (inbox?.items || []).filter(i => i.status === 'open')
+  // The short page keeps what asks for an answer or was written by the trainer, and one notice, the newest.
+  const newestNotice = waiting.find(i => i.kind === 'notice')
+  const open = short ? waiting.filter(i => i.kind !== 'notice' || i === newestNotice) : waiting
   const undos = (inbox?.undo || []).filter(u => u.canUndo || u.undoneAt).slice(0, 15)
   return <>
     {open.length > 0 && <Section title={t('For you')}>
       <div className="tr-inbox-list">{open.map(i => <InboxCard key={i.id} item={i} unit={S.unit === 'lb' ? 'lb' : 'kg'} onAnswer={answer} />)}</div>
     </Section>}
-    <Section title={t('Add a trainer')} footer={t('Your trainer gives you a code or a QR. Nothing is shared until you say yes.')}>
+    {!(short && d.connections.length > 0) && <Section title={t('Add a trainer')} footer={t('Your trainer gives you a code or a QR. Nothing is shared until you say yes.')}>
       <div className="intg-field" style={{ margin: '10px 12px' }}>
         <label className="intg-label" htmlFor="trainer-code">{t('Trainer or gym code')}</label>
         <TextField id="trainer-code" name="trainer-code" placeholder="TR-XXXXX-XXXXX" value={code} autoComplete="off" autoCapitalize="characters" spellCheck={false}
           maxLength={20} onChange={e => setCode(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') check() }} />
       </div>
       <div style={{ margin: '0 12px 12px' }}><Button variant="primary" size="sm" disabled={busy || !code.trim()} onClick={() => check()}>{t('Check code')}</Button></div>
-    </Section>
+    </Section>}
 
     {d.connections.map(c => {
       const name = c.trainer.name || t('A former trainer')
       const status = c.status === 'pending' ? t('Waiting for {0} to say yes', name)
         : c.paused ? t('Paused for now. Nothing is shared while it is.') : t('Connected since {0}', fmtDate(new Date(c.since).toISOString().slice(0, 10)))
       return <div key={c.id}>
-        <Section title={c.gym ? t('{0} at {1}', name, c.gym.name) : name} footer={t('Changes count right away.')}>
+        <Section title={c.gym ? t('{0} at {1}', name, c.gym.name) : name} footer={short ? null : t('Changes count right away.')}>
           <Row icon="personCircle" iconTint="var(--acc)" title={status} subtitle={shareLine(c.scopes)} />
-          <ScopeRows scopes={c.scopes} onChange={s => change(c, s)} />
+          {!short && <ScopeRows scopes={c.scopes} onChange={s => change(c, s)} />}
+          {short && c.scopes.notes === 'off' && <SelectRow icon={ICON.notes} iconTint={TINT.notes} title={categoryLabel('notes')} value="off"
+            options={levelsFor('notes', 'view').map(lv => ({ value: lv, label: levelLabel(lv) }))} onChange={v => change(c, { ...c.scopes, notes: v })} />}
         </Section>
-        {c.lead && <Section title={c.gym?.leads?.length ? t('Gym lead ({0})', c.gym.leads.join(', ')) : t('Gym lead')}
+        {!short && c.lead && <Section title={c.gym?.leads?.length ? t('Gym lead ({0})', c.gym.leads.join(', ')) : t('Gym lead')}
           footer={t('The gym lead only ever sees, never changes. Switch off what they should not see.')}>
           {d.leadMode === 'row'
             ? <ScopeRows scopes={c.lead.scopes} onChange={s => change(c.lead, s)} cap="view" ceiling={c.scopes} />
             : <Row title={shareLine(c.lead.scopes)} />}
         </Section>}
-        <Section>
+        {!short && <Section>
           {c.status === 'active' && <Row icon="magnifier" iconTint="var(--blue)" title={t('See what {0} sees', name)} accessory="chevron" onClick={() => preview(c)} />}
           <Row icon="signOut" iconTint="var(--red)" title={t('Disconnect')} danger onClick={() => disconnect(c, name)} />
-        </Section>
+        </Section>}
       </div>
     })}
 
-    {d.gyms.length > 0 && <Section title={t('Your gyms')}>
+    {client && <Section><Row icon="slider" iconTint="var(--grey)" title={details ? t('Show less') : t('Details')} accessory="chevron" onClick={() => setDetails(!details)} /></Section>}
+
+    {!short && d.gyms.length > 0 && <Section title={t('Your gyms')}>
       {d.gyms.map(g => <Row key={g.id} icon="mapPin" iconTint="var(--green)" title={g.name}
         subtitle={g.contact ? t('Responsible: {0}', g.contact) : null} value={t('Leave')} onClick={() => leave(g)} />)}
     </Section>}
 
-    {undos.length > 0 && <Section title={t('What your trainers changed')} footer={t('Undo puts back what was there before, on all your devices. For 30 days.')}>
+    {!short && undos.length > 0 && <Section title={t('What your trainers changed')} footer={t('Undo puts back what was there before, on all your devices. For 30 days.')}>
       {undos.map(u => <Row key={u.id} icon={u.accepted ? 'lightbulb' : 'pencil'} iconTint={u.accepted ? 'var(--orange)' : 'var(--acc)'}
         title={changeLines(u.summary, S.unit === 'lb' ? 'lb' : 'kg').join(', ') || t('A change')}
         subtitle={(u.accepted ? t('{0} suggested, you took it', u.by?.name || t('A former trainer')) : t('By {0}', u.by?.name || t('A former trainer'))) + ' · ' + fmtDate(new Date(u.at).toISOString().slice(0, 10))}
@@ -276,12 +289,12 @@ export default function MyTrainerPage() {
       </Row>)}
     </Section>}
 
-    <Section title={t('Sharing log')} footer={t('Only you can read this.')}>
+    {!short && <Section title={t('Sharing log')} footer={t('Only you can read this.')}>
       {log && !log.length && <Row title={t('Nothing here yet.')} />}
       {(log || []).slice(0, 30).map(e => <Row key={e.id} title={logLine(e)}
         subtitle={fmtDate(new Date(e.last || e.at).toISOString().slice(0, 10))} value={e.n > 1 ? '×' + e.n : null} />)}
       <Row icon="download" iconTint="var(--blue)" title={t('Download my sharing record')}
         subtitle={t('Everything this server keeps about your sharing, in one file.')} accessory="chevron" onClick={download} />
-    </Section>
+    </Section>}
   </>
 }
