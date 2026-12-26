@@ -1,0 +1,13 @@
+{
+  "id": "90015",
+  "name": "hammer pulldown",
+  "bodyPart": "back",
+  "equipment": "leverage machine",
+  "machineKind": "lat-pulldown",
+  "target": "lats",
+  "secondaryMuscles": [],
+  "category": "strength",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

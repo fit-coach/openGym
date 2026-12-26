@@ -1,0 +1,12 @@
+{
+  "id": "90039",
+  "name": "najszerszy grzbietu w oparciu o mebel",
+  "bodyPart": "back",
+  "equipment": "body weight",
+  "target": "lats",
+  "secondaryMuscles": [],
+  "category": "calisthenics",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

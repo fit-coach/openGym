@@ -1,0 +1,12 @@
+{
+  "id": "90105",
+  "name": "rozciąganie śrubką",
+  "bodyPart": "back",
+  "equipment": "body weight",
+  "target": "spine",
+  "secondaryMuscles": [],
+  "category": "stretching",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

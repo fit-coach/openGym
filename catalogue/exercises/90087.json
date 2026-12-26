@@ -1,0 +1,12 @@
+{
+  "id": "90087",
+  "name": "rozciąganie klatki piersiowej na filarze",
+  "bodyPart": "chest",
+  "equipment": "body weight",
+  "target": "pectorals",
+  "secondaryMuscles": [],
+  "category": "stretching",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

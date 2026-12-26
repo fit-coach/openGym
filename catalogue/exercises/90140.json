@@ -1,0 +1,12 @@
+{
+  "id": "90140",
+  "name": "wyciskanie hantli leżąc na bosu",
+  "bodyPart": "chest",
+  "equipment": "dumbbell",
+  "target": "pectorals",
+  "secondaryMuscles": [],
+  "category": "strength",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

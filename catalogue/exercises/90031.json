@@ -1,0 +1,12 @@
+{
+  "id": "90031",
+  "name": "klatka uścisk misia",
+  "bodyPart": "chest",
+  "equipment": "body weight",
+  "target": "pectorals",
+  "secondaryMuscles": [],
+  "category": "calisthenics",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

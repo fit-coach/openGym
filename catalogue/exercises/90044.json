@@ -1,0 +1,12 @@
+{
+  "id": "90044",
+  "name": "otwieranie klatki, odwodzenie ramienia z bandem przy ścianie",
+  "bodyPart": "shoulders",
+  "equipment": "band",
+  "target": "rear delts",
+  "secondaryMuscles": [],
+  "category": "strength",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

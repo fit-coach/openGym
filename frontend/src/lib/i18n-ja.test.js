@@ -5,6 +5,7 @@ import jaDesc from '../exercise-desc/ja.js'
 import jaInstr from '../instr/ja.js'
 import enInstr from '../instr/en.js'
 import { EXDB } from './exercises-data.js'
+import { isForkOwn } from '../../../scripts/catalogue/fork-own.mjs'
 import { DATE_LOCALES, INSTR_LANGS, LANGS } from './i18n-core.ts'
 import { matchLocale } from './default-lang.js'
 
@@ -59,7 +60,8 @@ describe('Japanese localization', () => {
 
   it('enables Japanese instructions and covers every catalogue exercise', () => {
     expect(INSTR_LANGS.includes('ja')).toBe(true)
-    for (const ex of EXDB) {
+    // Kalokinesis fork: the fork's own exercises are Polish only.
+    for (const ex of EXDB.filter(e => !isForkOwn(e.id))) {
       expect(jaExerciseNames[ex.id]?.trim()).toBeTruthy()
       expect(jaDesc[ex.id]?.trim()).toBeTruthy()
       expect(Array.isArray(jaInstr[ex.id])).toBe(true)

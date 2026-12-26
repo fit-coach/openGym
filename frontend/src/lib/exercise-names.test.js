@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { EXDB } from './exercises-data.js'
 import V13_IDS from './catalogue-v13-ids.json' with { type: 'json' }
 import { checkName, stagedExercises } from '../../../scripts/de-name-rules.mjs'
+import { isForkOwn, FORK_RENAMED } from '../../../scripts/catalogue/fork-own.mjs'
 import {
   EXERCISE_NAME_LANGS, RTL_LANGS, _setLangState, derivePack, exerciseNameFor, exerciseNameSearchText,
   SENTENCE_CASE_LANGS,
@@ -16,6 +17,8 @@ const packs = import.meta.glob('../exercise-names/*.js', { eager: true, import: 
 const EXIDX = new Map(EXDB.map(exercise => [exercise.id, exercise]))
 const LEGACY_IDS = new Set(V13_IDS)
 const legacy = EXDB.filter(exercise => LEGACY_IDS.has(exercise.id))
+// Kalokinesis fork: the fork's own exercises and its Polish renames are left out of upstream's rules.
+const UPSTREAM = EXDB.filter(exercise => !isForkOwn(exercise.id))
 const catalogueNames = lang => {
   const rows = JSON.parse(readFileSync(new URL(`../../../catalogue/i18n/${lang}.json`, import.meta.url), 'utf8'))
   return Object.fromEntries(Object.entries(rows).filter(([, row]) => row.name).map(([id, row]) => [id, row.name]))
@@ -138,7 +141,7 @@ const LANGS = {
   // rules hold on every exercise, not only the v1.3 ones. The shared vocabulary is in
   // catalogue/i18n-glossary-pt-sv.md.
   pt: {
-    covers: EXDB,
+    covers: UPSTREAM,
     loanword: true,
     // Brazilian forms (pt-BR has its own pack) and English left untranslated.
     forbid: /(?:^|[^\p{L}])(?:em pé|pegada|rosca|levantamento terra|panturrilha|quadril|barra fixa|crucifixo|halter|sumô|no cabo|barbell|dumbbell|cable|stability ball|medicine ball|assisted|weighted|standing|seated|lying)(?=$|[^\p{L}])/iu,
@@ -156,7 +159,7 @@ const LANGS = {
     ],
   },
   sv: {
-    covers: EXDB,
+    covers: UPSTREAM,
     loanword: true,
     forbid: /(?:^|[^\p{L}])(?:barbell|dumbbell|cable|standing|seated|lying|kneeling|stability ball|medicine ball|assisted|weighted|with)(?=$|[^\p{L}])/iu,
     keep: [
@@ -228,7 +231,7 @@ for (const lang of EXERCISE_NAME_LANGS) {
     const pack = packs[`../exercise-names/${lang}.js`]
     const rules = LANGS[lang] || {}
     // The rules hold the curated names: the v1.3 ones, for German only the reviewed stage.
-    const v13 = (rules.covers || legacy).filter(exercise => pack[exercise.id])
+    const v13 = (rules.covers || legacy).filter(exercise => pack[exercise.id] && !(lang === 'pl' && FORK_RENAMED.has(exercise.id)))
     afterEach(() => _setLangState('en', {}, null, null))
 
     test('is built from catalogue/i18n, for known exercises only, with non-empty names', () => {

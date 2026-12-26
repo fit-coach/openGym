@@ -18,6 +18,9 @@ changed here is a line to merge again.
 | 2026-12-25 | The "brand" accent (a new profile's colour, the first swatch in Settings) is the Kalokinesis burgundy, in a lighter step on the dark theme so it can be read. The status green stays green. | `frontend/src/kalokinesis.css`, `main.jsx`, `lib/format.ts`, `index.html` (`data-brand`) |
 | 2026-12-25 | Upstream's demo-site and iPhone workflows do not run here. | `.github/workflows/pages.yml`, `ios.yml` |
 | 2026-12-25 | "Source code" in Settings points at this fork. | `frontend/src/lib/demo.js`, `views/Settings.jsx` |
+| 2026-12-26 | 153 exercises of our own, with ids 90001 to 90153 and Polish names. They are shown by their recording and have no description or steps yet (`textSource: "kalokinesis"`). | `catalogue/exercises/90*.json`, `scripts/catalogue/validate.mjs` |
+| 2026-12-26 | The Polish names of ten catalogue exercises are changed (listed in `catalogue/kalokinesis.json`), and the fork's own names that carry an acronym are added. | `catalogue/i18n/pl.json` |
+| 2026-12-26 | Upstream's translation tests leave the fork's own exercises and renamed Polish names out. | `scripts/catalogue/fork-own.mjs`, `i18n-parity.test.mjs`, `frontend/src/lib/exercise-names.test.js`, `i18n-ja.test.js` |
 
 ## Working on it
 
@@ -29,4 +32,7 @@ changed here is a line to merge again.
   media part of `build.mjs --check`) cannot pass here; that is expected.
 - Taking a new upstream release: merge the release tag, and remove `catalogue/media/still` and
   `catalogue/media/clip` again if the merge brings files back.
+- Our own exercises take ids from 90001. An id is never changed or reused, as in upstream's
+  catalogue; a new exercise takes the next free number. After editing `catalogue/`, run
+  `node scripts/catalogue/build.mjs`.
 - Images are built by `.github/workflows/docker-publish.yml` as `ghcr.io/fit-coach/opengym-*`.

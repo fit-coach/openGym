@@ -1,0 +1,12 @@
+{
+  "id": "90075",
+  "name": "rotacje ramienia do wewnątrz z gumą",
+  "bodyPart": "shoulders",
+  "equipment": "band",
+  "target": "front delts",
+  "secondaryMuscles": [],
+  "category": "strength",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

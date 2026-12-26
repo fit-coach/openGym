@@ -338,7 +338,7 @@
     "name": "skręty tułowia na wyciągu v. 3"
   },
   "1070": {
-    "name": "uginanie ramion na pasach"
+    "name": "uginanie ramion z TRX"
   },
   "1071": {
     "name": "wiosłowanie odwrócone z ugiętymi kolanami na pasach"
@@ -1904,7 +1904,7 @@
     ]
   },
   "1354": {
-    "name": "uderzenie piłką lekarską znad głowy",
+    "name": "ball slam",
     "instructions": [
       "Stań w rozkroku na szerokość barków, trzymając piłkę lekarską oburącz nad głową.",
       "Napnij mięśnie tułowia i trzymaj plecy proste.",
@@ -10020,7 +10020,7 @@
     "name": "wykrok z unoszeniem nogi"
   },
   "3582": {
-    "name": "wykrok ze skokiem",
+    "name": "wykrok ze skokiem - jump lunge",
     "instructions": [
       "Zacznij w pozycji stojącej, stopy na szerokość barków.",
       "Zrób krok do przodu prawą stopą, obniżając ciało do pozycji wypadu.",
@@ -12697,7 +12697,7 @@
     "name": "sięgnięcie z pchnięciem"
   },
   "4557": {
-    "name": "rozciąganie couch stretch"
+    "name": "rozciąganie kanapowe"
   },
   "4558": {
     "name": "przejście z pozycji dziecka do kobry"
@@ -16559,7 +16559,7 @@
     "name": "face pull podchwytem stojąc (z ręcznikami)"
   },
   "7746": {
-    "name": "uginanie nóg nordic"
+    "name": "nordic curl"
   },
   "7747": {
     "name": "unoszenie ramion w w z hantlami leżąc przodem"
@@ -17456,7 +17456,7 @@
     "name": "izometryczne prostowanie kciuka z gumą"
   },
   "9999": {
-    "name": "deska z dotykaniem kolan"
+    "name": "deska z klepaniem kolan"
   },
   "10003": {
     "name": "dorsifleksja stopy w siadzie na podłodze z gumą"
@@ -18515,7 +18515,7 @@
     "name": "hiperekstensja z talerzem z obciążeniem v. 2"
   },
   "11374": {
-    "name": "rozciąganie sleepers"
+    "name": "rozciąganie sleeper stretch"
   },
   "11383": {
     "name": "rozciąganie prostowników nadgarstka"
@@ -18705,6 +18705,36 @@
   },
   "12018": {
     "name": "slingshots z kettlebellem stojąc (zaawansowane)"
+  },
+  "90054": {
+    "name": "pompka z nogami w TRX"
+  },
+  "90055": {
+    "name": "pompka łucznicza z TRX (TRX archer pushup)"
+  },
+  "90064": {
+    "name": "przysiad na jednej nodze z TRX (TRX pistol squat)"
+  },
+  "90122": {
+    "name": "TRX: przysiad ze skrętem"
+  },
+  "90123": {
+    "name": "TRX: unoszenie bioder"
+  },
+  "90124": {
+    "name": "TRX: unoszenie prostych ramion"
+  },
+  "90125": {
+    "name": "TRX: uścisk misia"
+  },
+  "90126": {
+    "name": "ugięcia kolan w pozycji glute bridge z TRX"
+  },
+  "90130": {
+    "name": "unoszenie nogi w leżeniu tyłem (DBL / PSOAS)"
+  },
+  "90144": {
+    "name": "wzniosy ramion z TRX"
   },
   "0001": {
     "name": "brzuszki 3/4",
@@ -21166,7 +21196,7 @@
     ]
   },
   "0259": {
-    "name": "pompka wąskim chwytem",
+    "name": "wąska pompka",
     "instructions": [
       "Zacznij w pozycji wysokiej deski, dłonie ułożone blisko siebie, bezpośrednio pod barkami.",
       "Napnij mięśnie brzucha i opuść ciało w kierunku podłogi, trzymając łokcie blisko tułowia.",
@@ -25554,7 +25584,7 @@
     ]
   },
   "0805": {
-    "name": "rollout brzucha na zawieszeniu",
+    "name": "fallout z TRX",
     "instructions": [
       "Przymocuj trener podwieszany do wysokiego punktu kotwiczenia i wyreguluj taśmy na wysokość talii.",
       "Stań tyłem do punktu kotwiczenia i chwyć uchwyty, wyciągając ramiona przed siebie.",
@@ -26418,7 +26448,7 @@
     ]
   },
   "0979": {
-    "name": "poziome wyciskanie Pallofa z gumą",
+    "name": "paloff press",
     "instructions": [
       "Przymocuj taśmę do stabilnego punktu zaczepienia na wysokości talii.",
       "Stań prostopadle do punktu zaczepienia, stopy w rozkroku na szerokość barków.",

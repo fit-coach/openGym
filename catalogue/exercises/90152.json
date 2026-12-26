@@ -1,0 +1,12 @@
+{
+  "id": "90152",
+  "name": "ściąganie łopatek z gumą",
+  "bodyPart": "back",
+  "equipment": "band",
+  "target": "upper back",
+  "secondaryMuscles": [],
+  "category": "strength",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "90052",
+  "name": "pompka z klepnięciem w pośladek",
+  "bodyPart": "chest",
+  "equipment": "body weight",
+  "target": "pectorals",
+  "secondaryMuscles": [],
+  "category": "calisthenics",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

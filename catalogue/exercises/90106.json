@@ -1,0 +1,12 @@
+{
+  "id": "90106",
+  "name": "rozluźnianie mięśni karku",
+  "bodyPart": "neck",
+  "equipment": "body weight",
+  "target": "levator scapulae",
+  "secondaryMuscles": [],
+  "category": "calisthenics",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}

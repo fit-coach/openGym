@@ -75,7 +75,8 @@ export function validateCatalogue(dir) {
       say(file, `"needs" is a list of: ${NEEDS.join(', ')} (kit the name does not mention), or left out`)
     if (typeof e.description !== 'string') say(file, '"description" must be text (may be empty)')
     if (!Array.isArray(e.instructions) || e.instructions.some(s => !isText(s))) say(file, '"instructions" must be a list of steps (text)')
-    if (e.textSource !== 'exercisedb') {
+    // Kalokinesis fork: the fork's own exercises (ids from 90001) are shown by their video and may come without text.
+    if (e.textSource !== 'exercisedb' && e.textSource !== 'kalokinesis') {
       // Text written for openGym follows the app's copy rules; the imported text is left as it came.
       const texts = [e.name, e.description, ...(e.instructions || [])]
       if (texts.some(s => typeof s === 'string' && s.includes('—'))) say(file, 'no em dash (—) in exercise text, use a comma or a full stop')

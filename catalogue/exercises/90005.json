@@ -1,0 +1,12 @@
+{
+  "id": "90005",
+  "name": "boczny rzut ciężką piłką",
+  "bodyPart": "waist",
+  "equipment": "medicine ball",
+  "target": "obliques",
+  "secondaryMuscles": [],
+  "category": "strength",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}
