@@ -25,6 +25,7 @@ changed here is a line to merge again.
 | 2026-12-26 | Polish descriptions and steps for every catalogue exercise that has English text (machine translated). | `catalogue/i18n/pl.json` and the generated packs |
 | 2026-12-26 | A member's new note (on an exercise, a set, a workout or a day) sends their trainer a push and flags the member in the dashboard until the trainer opens them. Notes start at "See" on the consent screen, and a set's own note is part of what the trainer sees. | `api/trainers/client-notes.js`, `api/share-log.js`, `api/server.js`, `api/trainers/` (`dashboard-routes.js`, `projections.js`, `scopes.js`), `frontend/src/lib/` (`sharing-scopes.js`, `trainer-api.js`), `views/Trainer.jsx`, `components/TrainerMember.jsx` |
 | 2026-12-26 | Clients (signed in, neither trainer nor admin) get short screens: a few settings with the rest behind "All settings", and a trainer page with the switches and the sharing log behind "Details". Nothing is removed. | `frontend/src/lib/client-view.ts`, `views/Settings.jsx`, `views/MyTrainer.jsx` |
+| 2026-12-27 | Tapping a notification opens the screen it is about; upstream only brings the app forward. | `frontend/public/sw.js`, `frontend/src/lib/push-open.ts`, `main.jsx` |
 
 ## Working on it
 

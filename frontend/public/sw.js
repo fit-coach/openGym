@@ -219,15 +219,23 @@ self.addEventListener('push', e => {
       // The status bar draws the badge as a mask: the mark in white on clear, not the square icon.
       badge: 'badge-96.png',
       tag,
-      renotify: true
+      renotify: true,
+      data: { url: appHash(data.url) }
     })
   })())
 })
+// Kalokinesis fork: a tapped notification opens what it is about (src/lib/push-open.ts), never
+// anything outside the app.
+const appHash = url => (typeof url === 'string' && /^#\/[\w\-./%~=&?]*$/.test(url) ? url : '')
 self.addEventListener('notificationclick', e => {
   e.notification.close()
-  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(clients => {
+  const url = appHash(e.notification.data?.url)
+  // Tabs this worker does not control yet count too: right after an update that is the open app.
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async clients => {
     const c = clients.find(c => 'focus' in c)
-    return c ? c.focus() : self.clients.openWindow('./')
+    if (!c) return self.clients.openWindow('./' + url)
+    const w = (await c.focus()) || c
+    if (url) w.postMessage({ type: 'open', url })
   }))
 })
 // The push service rotated the subscription (key change, expiry): subscribe again with the same
