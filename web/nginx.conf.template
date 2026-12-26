@@ -220,6 +220,17 @@ server {
         add_header Content-Security-Policy "${CONTENT_SECURITY_POLICY}" always;
     }
 
+    # Kalokinesis fork: asks the api whether the session cookie of this request is a valid one.
+    location = /_media_gate {
+        internal;
+        resolver ${RESOLVER} valid=10s ipv6=off;
+        set $api_upstream http://${BACKEND}:${PORT};
+        proxy_pass $api_upstream/api/media-gate;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header Host $host;
+    }
+
     # The exercise stills and animations, licensed from Gym visual for openGym only (NOTICE.md).
     # Cross-Origin-Resource-Policy keeps another site from showing them in its own pages: the
     # browser refuses a cross-origin <img> or <video> of them. The app loads them same-origin
@@ -227,6 +238,9 @@ server {
     # prefix beats the image regex below; that one's caching is repeated in the nested block,
     # and so are the headers, since an add_header replaces the inherited set (see the top).
     location ^~ ${BASE_PATH}/exercise-media/ {
+        # Kalokinesis fork: the recordings are served to signed-in people only. The nested block
+        # below inherits this.
+        auth_request /_media_gate;
         rewrite ^\Q${BASE_PATH}\E/(.*)$ /$1 break;
         add_header Cross-Origin-Resource-Policy "same-origin" always;
         add_header X-Frame-Options "DENY" always;
@@ -235,7 +249,7 @@ server {
         add_header Content-Security-Policy "${CONTENT_SECURITY_POLICY}" always;
         location ~* \.(png|jpg|jpeg|gif|webp|avif|mp4)$ {
             rewrite ^\Q${BASE_PATH}\E/(.*)$ /$1 break;
-            add_header Cache-Control "public, max-age=2592000, immutable";
+            add_header Cache-Control "private, max-age=2592000, immutable";
             add_header Cross-Origin-Resource-Policy "same-origin" always;
             add_header X-Frame-Options "DENY" always;
             add_header X-Content-Type-Options "nosniff" always;

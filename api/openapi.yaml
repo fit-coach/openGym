@@ -221,6 +221,17 @@ security:
   - bearerAuth: []
 
 paths:
+  /api/media-gate:
+    get:
+      tags: [meta]
+      operationId: getMediaGate
+      summary: May this request see the exercise media
+      description: |
+        Kalokinesis fork. The web server asks this before serving a file under `exercise-media/`.
+      responses:
+        "204": { description: Signed in }
+        "401": { description: Not signed in }
+
   /api/health:
     get:
       tags: [meta]

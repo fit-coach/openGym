@@ -21,6 +21,7 @@ changed here is a line to merge again.
 | 2026-12-26 | 153 exercises of our own, with ids 90001 to 90153 and Polish names. They are shown by their recording and have no description or steps yet (`textSource: "kalokinesis"`). | `catalogue/exercises/90*.json`, `scripts/catalogue/validate.mjs` |
 | 2026-12-26 | The Polish names of eleven catalogue exercises are changed (listed in `catalogue/kalokinesis.json`), and the fork's own names that carry an acronym are added. | `catalogue/i18n/pl.json` |
 | 2026-12-26 | Upstream's translation tests leave the fork's own exercises and renamed Polish names out. | `scripts/catalogue/fork-own.mjs`, `i18n-parity.test.mjs`, `frontend/src/lib/exercise-names.test.js`, `i18n-ja.test.js` |
+| 2026-12-26 | `exercise-media/` is served to signed-in people only (guests see no pictures). The video of "glute bridge walk" belongs to 3561, "glute bridge march". | `api/server.js` (`/api/media-gate`), `web/nginx.conf.template`, `lib/own-media.ts`, `store/useStore.js` |
 
 ## Working on it
 

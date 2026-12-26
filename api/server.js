@@ -2588,6 +2588,13 @@ const routes = {
     json(res, 200, { ok: true, users: db.users.length, writable: true });
   },
 
+  // Kalokinesis fork: nginx asks this before it serves anything under exercise-media/ (auth_request,
+  // web/nginx.conf.template). The recordings there are the trainer's own: signed-in people only.
+  'GET /api/media-gate': async (req, res) => {
+    res.writeHead(readSession(req) ? 204 : 401, { 'Cache-Control': 'no-store' });
+    res.end();
+  },
+
   // Public config the login screen needs before anyone is signed in. `coach` is absent unless
   // the instance has both switched the Coach on and successfully connected a provider — the
   // single flag every piece of Coach UI hangs off, so an unconfigured instance is byte-for-byte

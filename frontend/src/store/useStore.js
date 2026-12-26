@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { refreshOwnMedia } from '../lib/own-media.ts'
 import { unlink as unlinkNutrition } from '../lib/sister-nutrition.js'
 import { api, setRemoteAuth } from '../lib/api.js'
 import { localTZ } from '../lib/format.ts'
@@ -1843,6 +1844,7 @@ export const useStore = create((set, get) => {
     // decides what becomes of this copy; until it has, nothing is pulled or pushed (ADOPT_KEY).
     setUser(u, { adopt } = {}) {
       const was = get().user?.id ?? null
+      if (u && u.id !== was) refreshOwnMedia() // Kalokinesis fork: the media list needs a session
       const wasHeld = adoptHold   // the hold of the account signed in so far, before this one's goes on
       if (u) {
         // The local copy belongs to whoever last signed in here. When a session expires or is

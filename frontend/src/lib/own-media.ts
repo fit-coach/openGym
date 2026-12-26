@@ -63,14 +63,27 @@ const stored = (): OwnMediaMap => {
   try { return parseOwnMedia(JSON.parse(globalThis.localStorage?.getItem(KEY) || 'null')) } catch { return {} }
 }
 
+let catalogue: CatalogueExercise[] | null = null
+
 /** Called once where the catalogue is built (lib/exercises.ts). Does nothing in an upstream build. */
 export function initOwnMedia(list: CatalogueExercise[]): void {
   if (!OWN_MEDIA) return
+  catalogue = list
   applyOwnMedia(list, stored())
-  if (typeof fetch !== 'function' || typeof document === 'undefined') return
+  refreshOwnMedia()
+}
+
+/**
+ * Asks the server for the list again. Also called on sign-in: the server gives it to signed-in
+ * people only, so the request at start-up is refused on a device that is not signed in yet.
+ */
+export function refreshOwnMedia(): void {
+  const list = catalogue
+  if (!list || typeof fetch !== 'function' || typeof document === 'undefined') return
   fetch(INDEX_URL, { cache: 'no-cache', credentials: 'same-origin' })
-    .then(r => (r.ok ? r.json() : { media: {} }))
+    .then(r => (r.ok ? r.json() : null))
     .then(json => {
+      if (!json) return // refused or missing: the copy from last time stands
       const map = parseOwnMedia(json)
       try { globalThis.localStorage?.setItem(KEY, JSON.stringify({ v: 1, media: map })) } catch { /* private mode, a full disk */ }
       applyOwnMedia(list, map)
