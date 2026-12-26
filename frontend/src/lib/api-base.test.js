@@ -80,7 +80,9 @@ describe('the cache lifetime nginx gives an image', () => {
     // the exercise media's own block and every other image's
     const media = blocksOf(NGINX).filter(b => /\bimmutable\b/.test(b) && !/31536000/.test(b))
     expect(media.length).toBe(2)
-    for (const b of media) expect(b).toMatch(/\badd_header\s+Cache-Control\s+"public, max-age=2592000, immutable"\s*;/)
+    // Kalokinesis fork: the exercise media are behind a sign-in, so no shared cache may keep them.
+    const headers = media.map(b => /\badd_header\s+Cache-Control\s+"(public|private), max-age=2592000, immutable"\s*;/.exec(b)?.[1])
+    expect(headers.sort()).toEqual(['private', 'public'])
   })
 })
 
@@ -160,6 +162,8 @@ describe('what nginx forwards to the API', () => {
   it('no block hands the API the target as it came in', () => {
     const passes = [...render('/gym').matchAll(/\bproxy_pass\s+([^;]+);/g)].map(m => m[1])
       .filter(to => to.startsWith('$api_upstream'))
+      // Kalokinesis fork: the media gate asks one fixed path, whatever the request was.
+      .filter(to => to !== '$api_upstream/api/media-gate')
     expect(passes.length).toBe(3)   // /api/, /api/media/ and the OAuth discovery documents
     for (const to of passes) expect(to).toBe('$api_upstream$api_request_uri')
   })
