@@ -53,6 +53,7 @@ import LiveHeartRate from '../components/LiveHeartRate.jsx'
 import LinkSign, { showLinkSign } from '../components/LinkSign.jsx'
 import LiveCard from '../components/LiveCard.jsx'
 import Icon from '../components/Icon.jsx'
+import { trainerCommentItem } from '../components/TrainerComment.jsx'
 import { Button, Check, NumberField } from '../components/ui.jsx'
 import { defaultIncrement, weightIncrement, stepWeight } from '../lib/progression.ts'
 import { progressionGuidance } from '../lib/progression-copy.js'
@@ -641,6 +642,7 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     sections: [
       { items: [
         { icon: 'note', label: entry.note ? t('Edit note') : t('Add note'), sub: entry.note || undefined, onClick: () => exerciseNoteSheet(entryIdx) },
+        trainerCommentItem(entryIdx), // Kalokinesis fork
         onSwap && { icon: 'swap', label: t('Swap exercise'), onClick: onSwap, disabled: busy },
         // The slot's planned backups (#649), one tap each: the machine is taken, the plan says what next.
         ...(onSwapBackup ? backups.map(b => ({ icon: 'swap', label: t('Swap to {0}', exerciseNameText(b)), sub: entry.target?.subCfg?.[b.id] ? t('Planned backup, with its own plan') : t('Planned backup, same sets and reps'), onClick: () => onSwapBackup(b.id), disabled: busy })) : []),

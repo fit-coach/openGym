@@ -5695,6 +5695,74 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
 
+  /api/sharing/comments:
+    get:
+      tags: [trainers]
+      operationId: sharingComments
+      summary: 'The member: what they wrote to their trainer'
+      description: >-
+        Kalokinesis fork. The member's own comments on exercises, newest first.
+      responses:
+        '200':
+          description: Done.
+          content:
+            application/json:
+              schema: { type: object }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404':
+          description: Not found, or `trainers-off`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/sharing/comment:
+    post:
+      tags: [trainers]
+      operationId: sharingComment
+      summary: 'The member: write to the trainer about an exercise'
+      description: >-
+        Kalokinesis fork. Kept with the member's sharing record and sent to every trainer they are connected to. `id` is made by the app, so sending the same comment twice keeps one.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, text]
+              properties:
+                id: { type: string }
+                text: { type: string }
+                d: { type: string }
+                time: { type: string }
+                workoutId: { type: string }
+                ex: { type: string }
+                exName: { type: string }
+                workout: { type: string }
+                plan: { type: string }
+                sets: { type: string }
+      responses:
+        '200':
+          description: Kept and on its way.
+          content:
+            application/json:
+              schema: { type: object }
+        '400':
+          description: No text, or no usable id.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404':
+          description: Not found, or `trainers-off`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: Not connected to a trainer (`no-trainer`).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
   /api/sharing/inbox:
     get:
       tags: [trainers]

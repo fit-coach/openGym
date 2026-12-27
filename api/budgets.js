@@ -16,6 +16,7 @@ export const BUDGETS = {
   // Member side
   'sharing.read': { max: 600, windowMs: H },          // the sharing page, the log, the export
   'sharing.write': { max: 60, windowMs: H },          // connect, change, disconnect, leave
+  'sharing.comment': { max: 60, windowMs: H },        // Kalokinesis fork: a comment for the trainer
   // Admin
   'admin.gyms': { max: 300, windowMs: H },
   'data.admin': { max: 300, windowMs: H },            // ADMIN_DATA_VIEW reads

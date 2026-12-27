@@ -24,6 +24,7 @@ export function createShareLog({ dir, maxEntries = 5000, keepDays = 365, undoDay
     if (!doc || !Array.isArray(doc.log)) doc = { v: 1, log: [] };
     if (!Array.isArray(doc.inbox)) doc.inbox = [];
     if (!Array.isArray(doc.undo)) doc.undo = [];
+    delete doc.notes; // the fork's first version tracked notes here; they are the member's own again
     cache.set(uid, doc);
     return doc;
   }
@@ -105,20 +106,22 @@ export function createShareLog({ dir, maxEntries = 5000, keepDays = 365, undoDay
       if (u) { u.undoneAt = now(); write(uid, doc); }
       return u || null;
     },
-    /* Kalokinesis fork: which of the member's notes are news to which trainer (trainers/client-notes.js).
-     * Fingerprints and times only, never the words. */
-    notes(uid) { const n = read(uid).notes; return { items: n?.items || [], seen: n?.seen || {} }; },
-    addNotes(uid, rows) {
-      const doc = read(uid), n = doc.notes || { items: [], seen: {} };
-      const again = new Set(rows.map(r => r.k));
-      n.items = [...n.items.filter(i => !again.has(i.k)), ...rows.map(r => ({ ...r, at: now() }))].slice(-300);
-      doc.notes = n;
+    /* Kalokinesis fork: what the member wrote to their trainer (trainers/client-comments.js). */
+    comments: uid => (read(uid).comments?.items || []).slice(),
+    addComment(uid, row) {
+      const doc = read(uid);
+      doc.comments = { seen: {}, ...doc.comments, items: [...(doc.comments?.items || []), row].slice(-500) };
       write(uid, doc);
     },
-    notesSeen(uid, trainerId) {
+    markComment(uid, id, patch) {
+      const doc = read(uid), c = doc.comments?.items?.find(x => x.id === id);
+      if (c) { Object.assign(c, patch); write(uid, doc); }
+    },
+    commentsSeen: (uid, trainerId) => read(uid).comments?.seen?.[trainerId] || 0,
+    seeComments(uid, trainerId) {
       const doc = read(uid);
-      if (!doc.notes) return;
-      doc.notes.seen = { ...doc.notes.seen, [trainerId]: now() };
+      if (!doc.comments) return;
+      doc.comments.seen = { ...doc.comments.seen, [trainerId]: now() };
       write(uid, doc);
     },
     /** Account deleted: the member's own log goes with them. */
@@ -136,7 +139,7 @@ export function createShareLog({ dir, maxEntries = 5000, keepDays = 365, undoDay
             if (e[k]?.id === actorId && e[k].kind !== 'self') { e[k] = { kind: e[k].kind, id: null, name: '' }; changed = true; }
           }
         }
-        if (doc.notes?.seen?.[actorId]) { delete doc.notes.seen[actorId]; changed = true; }
+        if (doc.comments?.seen?.[actorId]) { delete doc.comments.seen[actorId]; changed = true; }
         if (changed) write(uid, doc);
       }
     }

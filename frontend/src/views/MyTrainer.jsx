@@ -257,8 +257,6 @@ export default function MyTrainerPage() {
         <Section title={c.gym ? t('{0} at {1}', name, c.gym.name) : name} footer={short ? null : t('Changes count right away.')}>
           <Row icon="personCircle" iconTint="var(--acc)" title={status} subtitle={shareLine(c.scopes)} />
           {!short && <ScopeRows scopes={c.scopes} onChange={s => change(c, s)} />}
-          {short && c.scopes.notes === 'off' && <SelectRow icon={ICON.notes} iconTint={TINT.notes} title={categoryLabel('notes')} value="off"
-            options={levelsFor('notes', 'view').map(lv => ({ value: lv, label: levelLabel(lv) }))} onChange={v => change(c, { ...c.scopes, notes: v })} />}
         </Section>
         {!short && c.lead && <Section title={c.gym?.leads?.length ? t('Gym lead ({0})', c.gym.leads.join(', ')) : t('Gym lead')}
           footer={t('The gym lead only ever sees, never changes. Switch off what they should not see.')}>

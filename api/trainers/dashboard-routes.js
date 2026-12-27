@@ -30,7 +30,7 @@ const DAY = 86400000;
 const isISO = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d + 'T00:00:00Z'));
 const UNDO_DAYS = 30;
 
-export function dashboardRoutes({ json, readBody, userById, audit, org, perms, log, budgets, notify, nutrition, state, origin, helpers, media = null, clientNotes = null }) {
+export function dashboardRoutes({ json, readBody, userById, audit, org, perms, log, budgets, notify, nutrition, state, origin, helpers, media = null, clientComments = null }) {
   const { guard, nameOf, person, gymCard, pausedWhy, consentBody, text, idOf } = helpers;
   const nowMs = () => Date.now();
 
@@ -132,9 +132,9 @@ export function dashboardRoutes({ json, readBody, userById, audit, org, perms, l
         for (const c of CATEGORY_IDS) { const r = perms.can(user, 'view', { memberId: m.id }, c); levels[c] = r.ok && r.via === g.id ? r.level : 'off'; }
         const S = paused ? null : state.read(m.id);
         const sum = summarize(S, levels, { today, inactiveDays, pending: pendingFrom(m.id, user.id) });
-        // Kalokinesis fork: notes this trainer has not opened yet (client-notes.js).
-        const newNotes = S && !paused ? (clientNotes?.unseen(user, m.id, S) || []).length : 0;
-        if (newNotes) sum.flags.unshift({ kind: 'note', n: newNotes });
+        // Kalokinesis fork: comments this trainer has not opened yet (client-comments.js).
+        const news = paused ? 0 : (clientComments?.forTrainer(user, m.id) || []).filter(c => c.isNew).length;
+        if (news) sum.flags.unshift({ kind: 'comment', n: news });
         const looked = S ? ['metrics', 'bodyweight'].filter(c => levels[c] !== 'off') : [];
         if (looked.length) lookedAt(m.id, { kind: 'trainer', id: user.id, name: user.name }, looked);
         members.push({ grantId: g.id, member: person(m.id), gym: g.gymId ? { id: g.gymId, name: org.gym(g.gymId)?.name || '' } : null,
@@ -176,10 +176,10 @@ export function dashboardRoutes({ json, readBody, userById, audit, org, perms, l
       const shown = proj.shared.filter(c => c !== 'nutrition' || nut);
       for (const c of shown) lookedAt(member.id, actorOf(user, acc.via[c]), [c]);
       const may = Object.fromEntries(CATEGORY_IDS.map(c => [c, acc.levels[c]]));
-      // Kalokinesis fork: opening the member is what takes the "new note" flag off.
-      const newNotes = clientNotes?.unseen(user, member.id, S) || [];
-      if (newNotes.length) clientNotes.markSeen(user, member.id);
-      json(res, 200, { member: person(member.id), today, levels: may, grants, ...proj, newNotes, comments, suggestions, changes,
+      // Kalokinesis fork: opening the member is what takes the "new comment" flag off.
+      const fromMember = clientComments?.forTrainer(user, member.id) || [];
+      if (fromMember.some(c => c.isNew)) log.seeComments(member.id, user.id);
+      json(res, 200, { member: person(member.id), today, levels: may, grants, ...proj, fromMember, comments, suggestions, changes,
         pending: pendingFrom(member.id, user.id) });
     }),
 
@@ -386,6 +386,15 @@ export function dashboardRoutes({ json, readBody, userById, audit, org, perms, l
       }));
       const unseen = items.filter(i => !i.seen && (i.status === 'open')).length;
       json(res, 200, { items, undo, unseen });
+    }),
+
+    // Kalokinesis fork: the member writes to their trainer about an exercise (client-comments.js).
+    'GET /api/sharing/comments': guard('sharing.read', async (req, res, user) => {
+      json(res, 200, { comments: (clientComments?.own(user.id) || []).slice(-100).reverse() });
+    }),
+    'POST /api/sharing/comment': guard('sharing.comment', async (req, res, user) => {
+      const r = clientComments?.add(user, await readBody(req)) || { status: 404, body: { error: 'not here', code: 'trainers-off' } };
+      json(res, r.status, r.body);
     }),
 
     'POST /api/sharing/inbox/seen': guard('sharing.write', async (req, res, user) => {

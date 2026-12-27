@@ -5,6 +5,7 @@ import { api, apiBlob } from './api.js'
 import { t } from './i18n.js'
 import { todayISO, exerciseNameText, DAYN } from './format.ts'
 import { exOr } from './exercises.ts'
+import { commentFlag } from './trainer-comments.ts'
 
 const post = (path, body) => api(path, { method: 'POST', body: JSON.stringify(body || {}) })
 const q = o => Object.entries(o).filter(([, v]) => v != null && v !== '').map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
@@ -58,7 +59,7 @@ const TINTS = ['var(--blue)', 'var(--green)', 'var(--orange)', 'var(--teal)', 'v
 export const tintOf = id => { let h = 0; for (const c of String(id || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return TINTS[h % TINTS.length] }
 
 // Flags that ask for the trainer's attention, most urgent first; a PR is good news, not a worry.
-const ATTENTION = { note: 5, missed: 3, inactive: 4, pending: 1, weight: 1, pr: 0 }
+const ATTENTION = { comment: 5, missed: 3, inactive: 4, pending: 1, weight: 1, pr: 0 }
 export const attentionOf = m => (m.paused ? -1 : (m.summary?.flags || []).reduce((n, f) => n + (ATTENTION[f.kind] || 0), 0))
 
 // The tiebreak. `by` below is the one comparator the sort picked, so `by.name` is that function's
@@ -73,7 +74,6 @@ export function sortMembers(list, sort = 'attention', query = '', filter = 'all'
   const keep = m => filter === 'all' ? true
     : filter === 'attention' ? attentionOf(m) > 0
     : filter === 'pr' ? has(m, 'pr')
-    : filter === 'note' ? has(m, 'note')
     : filter === 'inactive' ? has(m, 'inactive') || (m.summary?.lastWorkout === null)
     : true
   const last = m => m.summary?.lastWorkout || ''
@@ -89,7 +89,7 @@ export function sortMembers(list, sort = 'attention', query = '', filter = 'all'
 /** One flag as a short pill: { kind, text, tone }. */
 export function flagText(f, exNames) {
   switch (f.kind) {
-    case 'note': return { kind: f.kind, tone: 'info', icon: 'note', text: `${t('Notes')}: ${f.n}` } // Kalokinesis fork
+    case 'comment': return { kind: f.kind, tone: 'warn', icon: 'chat', text: commentFlag(f.n) } // Kalokinesis fork
     case 'missed': return { kind: f.kind, tone: 'warn', icon: 'calendar', text: t('Missed {0} planned', f.n) }
     case 'inactive': return { kind: f.kind, tone: 'warn', icon: 'moon', text: t('Quiet for {0} days', f.days) }
     case 'pr': {

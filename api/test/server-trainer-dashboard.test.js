@@ -425,18 +425,19 @@ test('trainer and gym list views record bodyweight access in the sharing log', a
   assert.ok(lg.some(e => e.ev === 'access' && e.cat === 'bodyweight' && e.actor.kind === 'lead' && e.actor.name === 'Lena'));
 });
 
-// Kalokinesis fork: a note saved through PUT /api/data flags the member until the trainer opens them.
-test('a new note flags the member until the trainer opens them', async t => {
+// Kalokinesis fork: a member's comment for their trainer, over the real routes.
+test('a comment for the trainer flags the member until the trainer opens them', async t => {
   const h = await start(t);
-  await connected(h, { metrics: 'view', workouts: 'view', notes: 'view' });
-  const flag = async () => (await h.call('u_marco', 'GET', '/api/trainer/members')).body.members[0].summary.flags.find(f => f.kind === 'note');
-  assert.equal(await flag(), undefined, 'notes from before are not news');
-  const state = h.state('u_lea');
-  state.workouts[0].entries[0].note = 'shoulder pinched';
-  assert.equal((await h.call('u_lea', 'PUT', '/api/data', { state, baseRev: state._rev })).status, 200);
+  const c = { id: 'comment-1', text: 'shoulder pinched', d: today, workoutId: 'w1', ex: 'bench', exName: 'Bench press', workout: 'Push A' };
+  assert.equal((await h.call('u_tim', 'POST', '/api/sharing/comment', c)).body.code, 'no-trainer');
+  await connected(h, { metrics: 'view', workouts: 'view' });
+  assert.equal((await h.call('u_lea', 'POST', '/api/sharing/comment', c)).status, 200);
+  const flag = async () => (await h.call('u_marco', 'GET', '/api/trainer/members')).body.members[0].summary.flags.find(f => f.kind === 'comment');
   assert.equal((await flag()).n, 1);
   const d = (await h.call('u_marco', 'GET', '/api/trainer/member?id=u_lea')).body;
-  assert.deepEqual(d.newNotes, [{ d: daysAgo(1), workoutId: 'w1' }]);
-  assert.equal(d.workouts.list[0].entries[0].note, 'shoulder pinched');
+  assert.equal(d.fromMember[0].text, 'shoulder pinched');
+  assert.equal(d.fromMember[0].isNew, true);
   assert.equal(await flag(), undefined);
+  assert.equal((await h.call('u_lea', 'GET', '/api/sharing/comments')).body.comments[0].ex, 'bench');
+  assert.equal((await h.call('u_lea', 'GET', '/api/sharing/export')).body.comments.length, 1);
 });

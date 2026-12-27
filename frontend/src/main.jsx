@@ -18,6 +18,7 @@ import { initBuildCaps } from './lib/channel.js'
 import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
 import { startPushOpen } from './lib/push-open.ts'
+import { startTrainerComments } from './lib/trainer-comments.ts'
 
 // App.jsx restores per-route scroll itself; the browser's own attempt races it.
 // A script that dies before the app draws would otherwise leave the boot logo lifting forever.
@@ -55,6 +56,7 @@ startNativeKeyboard()
 registerDailyFormSource()
 
 if (!MOBILE) startPushOpen()
+if (!MOBILE) startTrainerComments(useStore)
 // Not in the mobile build: the native shell already serves everything from disk.
 if (!MOBILE && 'serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {})

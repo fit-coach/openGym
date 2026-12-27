@@ -3,13 +3,14 @@
 // ever reach this (config.trainers), so nothing here runs for guests or phones on their own.
 import { api } from './api.js'
 import { t } from './i18n.js'
+import { rememberTrainer } from './trainer-comments.ts'
 import { CATEGORIES, LEVELS, rank } from './sharing-scopes.js'
 
 const post = (path, body) => api(path, { method: 'POST', body: JSON.stringify(body || {}) })
 
 export const sharingOn = config => !!config?.trainers?.on
 
-export const getSharing = () => api('/api/sharing')
+export const getSharing = () => api('/api/sharing').then(rememberTrainer)
 export const checkCode = code => post('/api/sharing/code', { code })
 export const connectTrainer = ({ code, scopes, leadScopes, consent, lang }) =>
   post('/api/sharing/connect', { code, scopes, leadScopes, consent: { v: consent.v, hash: consent.hash }, lang })

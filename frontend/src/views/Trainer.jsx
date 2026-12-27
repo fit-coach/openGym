@@ -132,7 +132,7 @@ function MemberList({ list, overview, reload, selected, setSelected, openMember,
       <SearchField value={query} onChange={setQuery} onClear={() => setQuery('')} placeholder={t('Search members')} aria-label={t('Search members')} />
       <div className="tr-controls">
         <div className="tr-chips" role="group" aria-label={t('Filter')}>
-          {[{ value: 'all', label: t('All') }, { value: 'attention', label: t('Needs you') }, { value: 'note', label: t('Notes') }, { value: 'pr', label: t('PRs') }, { value: 'inactive', label: t('Quiet') }].map(o =>
+          {[{ value: 'all', label: t('All') }, { value: 'attention', label: t('Needs you') }, { value: 'pr', label: t('PRs') }, { value: 'inactive', label: t('Quiet') }].map(o =>
             <button key={o.value} className={'chip nocap' + (filter === o.value ? ' on' : '')} aria-pressed={filter === o.value} onClick={() => setFilter(o.value)}>{o.label}</button>)}
         </div>
         <button className="iconbtn tr-sort" aria-label={t('Sort: {0}', SORTS().find(o => o.value === sort)?.label)} aria-haspopup="dialog"
@@ -217,6 +217,9 @@ function GymView({ gymId, openMember }) {
 // The exercises a member did lately, newest first: the quick picks when logging a workout for them.
 const recentIds = d => [...new Set((d.workouts?.list || []).flatMap(w => w.entries.map(e => String(e.id))))]
 
+// Kalokinesis fork: the server calls a comment new once; it stays marked until the trainer leaves.
+const stillNew = (now, was) => (now || []).map(c => (was || []).some(o => o.id === c.id && o.isNew) ? { ...c, isNew: true } : c)
+
 function Detail({ id, entry, onBack, reloadList }) {
   const toast = useUI(s => s.toast)
   const openSheet = useUI(s => s.openSheet)
@@ -224,10 +227,10 @@ function Detail({ id, entry, onBack, reloadList }) {
   const [d, setD] = useState(null)
   const [err, setErr] = useState(null)
   const [more, setMore] = useState(false)
-  const load = () => getMember(id).then(r => { setD(x => ({ ...r, newNotes: [...(r.newNotes || []), ...(x?.newNotes || [])] })); setErr(null) }).catch(e => setErr(trainerError(e)))
+  const load = () => getMember(id).then(r => { setD(x => ({ ...r, fromMember: stillNew(r.fromMember, x?.fromMember) })); setErr(null) }).catch(e => setErr(trainerError(e)))
   useEffect(() => { setD(null); setErr(null); load() }, [id])
-  // Kalokinesis fork: the notes are opened now, so the list drops its flag.
-  const opened = d?.newNotes?.length > 0
+  // Kalokinesis fork: the comments are open now, so the list drops its flag.
+  const opened = !!d?.fromMember?.some(c => c.isNew)
   useEffect(() => { if (opened) reloadList() }, [opened, id])
   if (err) return <div className="tr-detail"><p className="tr-empty" role="alert">{err}</p>{onBack && <Button onClick={onBack}>{t('Back')}</Button>}</div>
   if (!d) return <div className="tr-detail"><p className="muted small tr-pad">{t('Loading…')}</p></div>
