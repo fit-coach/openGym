@@ -2423,7 +2423,7 @@ function connectInvited(user, invite) {
   if (!TRAINERS || !INVITE_CONNECTS || !invite?.createdBy) return;
   try {
     const trainer = db.users.find(u => u.id === invite.createdBy && !u.disabled);
-    const g = trainer && org.connectInvited({ memberId: user.id, trainerId: trainer.id, scopes: { ...TRAINER_DEFAULTS, plans: 'apply' } });
+    const g = trainer && org.connectInvited({ memberId: user.id, trainerId: trainer.id, scopes: { ...TRAINER_DEFAULTS, plans: 'apply', measurements: 'view', photos: 'view' } });
     if (!g) return;
     const actor = { kind: 'trainer', id: trainer.id, name: trainer.name };
     shareLog.append(user.id, { ev: 'grant.invite', actor, grantId: g.id });

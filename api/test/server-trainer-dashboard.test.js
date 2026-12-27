@@ -461,7 +461,7 @@ test('signing up with a trainer’s invite connects at once, in the language of 
   assert.equal(connections[0].status, 'active');
   assert.equal(connections[0].trainer.name, 'Adam');
   assert.equal(connections[0].scopes.plans, 'apply');
-  assert.deepEqual(['measurements', 'photos', 'notes'].map(c => connections[0].scopes[c]), ['off', 'off', 'off']);
+  assert.deepEqual(['measurements', 'photos', 'notes'].map(c => connections[0].scopes[c]), ['view', 'view', 'off']);
   assert.equal((await h.call('u_admin', 'GET', '/api/trainer/members')).body.members[0].member.name, 'Nowy');
   assert.equal((await h.call(id, 'GET', '/api/sharing/inbox')).body.items[0].notice, 'connected');
   const rec = (await h.call(id, 'GET', '/api/sharing/export')).body;
