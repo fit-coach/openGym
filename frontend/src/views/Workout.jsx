@@ -53,7 +53,7 @@ import LiveHeartRate from '../components/LiveHeartRate.jsx'
 import LinkSign, { showLinkSign } from '../components/LinkSign.jsx'
 import LiveCard from '../components/LiveCard.jsx'
 import Icon from '../components/Icon.jsx'
-import { trainerCommentItem } from '../components/TrainerComment.jsx'
+import { TrainerCommentRow } from '../components/TrainerComment.jsx'
 import { Button, Check, NumberField } from '../components/ui.jsx'
 import { defaultIncrement, weightIncrement, stepWeight } from '../lib/progression.ts'
 import { progressionGuidance } from '../lib/progression-copy.js'
@@ -642,7 +642,6 @@ function ExerciseBlock({ entryIdx, compact, listed, dense, editing, onToggle, on
     sections: [
       { items: [
         { icon: 'note', label: entry.note ? t('Edit note') : t('Add note'), sub: entry.note || undefined, onClick: () => exerciseNoteSheet(entryIdx) },
-        trainerCommentItem(entryIdx), // Kalokinesis fork
         onSwap && { icon: 'swap', label: t('Swap exercise'), onClick: onSwap, disabled: busy },
         // The slot's planned backups (#649), one tap each: the machine is taken, the plan says what next.
         ...(onSwapBackup ? backups.map(b => ({ icon: 'swap', label: t('Swap to {0}', exerciseNameText(b)), sub: entry.target?.subCfg?.[b.id] ? t('Planned backup, with its own plan') : t('Planned backup, same sets and reps'), onClick: () => onSwapBackup(b.id), disabled: busy })) : []),
@@ -3090,6 +3089,8 @@ function ActiveWorkout() {
         <Icon name="plusCircle" className="wk-end-i" />
         <span className="lrow-m"><span className="lrow-t">{t('Add exercise')}</span></span>
       </button>
+      {/* Kalokinesis fork: about the exercise on screen; a list or a superset asks which one. */}
+      <TrainerCommentRow entries={A.entries} at={listMode ? A.entries.map((_, i) => i) : unit || []} />
       <button type="button" className={'lrow tap wk-end-row' + (A.note ? ' has-note' : '')} onClick={sessionNoteSheet}>
         <Icon name="note" className="wk-end-i" />
         <span className="lrow-m">

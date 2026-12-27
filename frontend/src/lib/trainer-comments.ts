@@ -10,6 +10,7 @@ const PL: Record<string, string> = {
   'Comment for your trainer': 'Komentarz do trenera',
   'Your trainer will see this.': 'Zobaczy to Twój trener.',
   'What should your trainer know about this exercise?': 'Co trener ma wiedzieć o tym ćwiczeniu?',
+  'Which exercise?': 'Do którego ćwiczenia?',
   'Send': 'Wyślij',
   'Sending…': 'Wysyłam…',
   'Sent to your trainer': 'Wysłane do trenera',

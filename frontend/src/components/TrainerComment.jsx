@@ -1,5 +1,5 @@
-// Kalokinesis fork: the sheet a client writes to their trainer in, from an exercise's menu
-// (views/Workout.jsx, views/FocusView.jsx). Sending and the queue are lib/trainer-comments.ts.
+// Kalokinesis fork: the sheet a client writes to their trainer in, from the row between
+// "Add exercise" and the session note (views/Workout.jsx). Sending and the queue are lib/trainer-comments.ts.
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store/useStore.js'
 import { useUI } from '../store/useUI.js'
@@ -10,7 +10,9 @@ import { setLabel } from '../lib/history/labels.ts'
 import { folderOf } from '../lib/routine-folders.js'
 import { useSheetKeyboard } from '../lib/use-sheet-keyboard.js'
 import { hasTrainer, ownComments, sendComment, tc, waitingFor } from '../lib/trainer-comments.ts'
+import { menuSheet } from '../sheets.jsx'
 import { Button } from './ui.jsx'
+import Icon from './Icon.jsx'
 
 const two = n => String(n).padStart(2, '0')
 const dayOf = ms => { const d = new Date(ms); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}` }
@@ -73,6 +75,22 @@ function TrainerComment({ entryIdx, close }) {
   </>
 }
 
-/** The menu row, or false when there is no trainer to write to. */
-export const trainerCommentItem = entryIdx => hasTrainer() && { icon: 'chat', label: tc('Comment for your trainer'), sub: tc('Your trainer will see this.'),
-  onClick: () => useUI.getState().openSheet(close => <TrainerComment entryIdx={entryIdx} close={close} />) }
+const open = entryIdx => useUI.getState().openSheet(close => <TrainerComment entryIdx={entryIdx} close={close} />)
+
+/** The row at the end of the workout, or nothing when there is no trainer to write to. */
+export function TrainerCommentRow({ entries, at }) {
+  if (!at.length || !hasTrainer()) return null
+  const one = at.length === 1 ? exOr(entries[at[0]].id) : null
+  const start = () => one ? open(at[0]) : menuSheet({
+    title: tc('Which exercise?'),
+    sections: [{ items: at.map(i => ({ icon: 'chat', label: exerciseNameText(exOr(entries[i].id)), onClick: () => open(i) })) }],
+  })
+  return <button type="button" className="lrow tap wk-end-row" onClick={start}>
+    <Icon name="chat" className="wk-end-i" />
+    <span className="lrow-m">
+      <span className="lrow-t">{tc('Comment for your trainer')}</span>
+      {one && <span className={'lrow-s ' + exerciseNameClass(one)}>{exerciseNameFor(one)}</span>}
+    </span>
+    <Icon name="chevronRight" className="lrow-c" />
+  </button>
+}
