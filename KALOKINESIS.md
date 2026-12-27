@@ -26,6 +26,7 @@ changed here is a line to merge again.
 | 2026-12-26 | Clients (signed in, neither trainer nor admin) get short screens: a few settings with the rest behind "All settings", and a trainer page with the switches and the sharing log behind "Details". Nothing is removed. | `frontend/src/lib/client-view.ts`, `views/Settings.jsx`, `views/MyTrainer.jsx` |
 | 2026-12-27 | Tapping a notification opens the screen it is about; upstream only brings the app forward. | `frontend/public/sw.js`, `frontend/src/lib/push-open.ts`, `main.jsx` |
 | 2026-12-27 | A client can write a comment for their trainer on an exercise, from the exercise menu; notes stay private, as upstream. The comment goes out at once (kept on the phone while offline) and reaches a trainer who is an admin as an email (`data/mail.json`, no new dependency), others and a failed email as a push without its words. It is in the trainer's view of the member and in the member's sharing export. | `api/trainers/client-comments.js`, `api/trainers/mail.js`, `api/share-log.js`, `api/server.js`, `api/trainers/dashboard-routes.js`, `frontend/src/lib/trainer-comments.ts`, `components/TrainerComment.jsx`, `components/TrainerMember.jsx` |
+| 2026-12-27 | Upstream's media checks and routines-site build and tests do not run here: the exercise media are not in this tree. | `.github/workflows/test.yml` |
 
 ## Working on it
 
