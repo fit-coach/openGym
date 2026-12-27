@@ -87,8 +87,9 @@ export function createMailer({ file, send = smtpSend }) {
   };
 }
 
-// From the server's shell: `node trainers/mail.js setup [smtp host]` asks for the address and the
-// app password (typed unseen, never an argument, so not in any history) and sends a test message;
+// From the server's shell: `node trainers/mail.js setup [smtp host]` asks for the sending account, its
+// app password (typed unseen, never an argument, so not in any history) and the address to
+// write to, then sends a test message;
 // without `setup` it only sends the test.
 function ask(question, hidden = false) {
   return new Promise(resolve => {
@@ -101,11 +102,12 @@ function ask(question, hidden = false) {
 async function shell(args) {
   const file = path.join(process.env.DATA_DIR || './data', 'mail.json');
   if (args[0] === 'setup') {
-    const user = await ask('Adres e-mail (z niego i na niego będą szły wiadomości): ');
-    const pass = (await ask('Hasło do aplikacji (nie będzie go widać): ', true)).replace(/\s+/g, '');
+    const user = await ask('Adres konta do wysyłania: ');
+    const pass = (await ask('Hasło do aplikacji z tego konta (nie będzie go widać): ', true)).replace(/\s+/g, '');
+    const to = await ask('Adres, na który mają przychodzić komentarze: ');
     const tmp = file + '.tmp';
     fs.rmSync(tmp, { force: true });
-    fs.writeFileSync(tmp, JSON.stringify({ host: args[1] || 'smtp.gmail.com', port: 465, user, pass, to: user }), { mode: 0o600 });
+    fs.writeFileSync(tmp, JSON.stringify({ host: args[1] || 'smtp.gmail.com', port: 465, user, pass, to }), { mode: 0o600 });
     if (!readMailConfig(tmp)) { fs.rmSync(tmp); throw new Error('adres albo hasło wygląda na niepełne, nic nie zapisałem'); }
     fs.renameSync(tmp, file);
   }
