@@ -335,9 +335,12 @@ jobs:
         run: node scripts/catalogue/validate.mjs
       - name: Generated files are up to date
         run: node scripts/catalogue/build.mjs --check
+      # Upstream only: this fork keeps the exercise media out of the repository, so there is nothing to check.
       - name: Media stay within 180 px (licence)
+        if: github.repository == 'DuarteSantos8/openGym'
         run: node scripts/catalogue/check-media.mjs
       - name: The community library blocks every catalogue file (licence, by checksum)
+        if: github.repository == 'DuarteSantos8/openGym'
         run: node scripts/catalogue/media-hashes.mjs --check
 
   # The community routines (opengym.ch/routines): every file checked the way the submit service
@@ -357,9 +360,12 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - name: Validate the routines
         run: node scripts/routines/validate.mjs
+      # Upstream only: this fork keeps the exercise media out of the repository, so the upstream site (opengym.ch) cannot be built.
       - name: Build the routines site
+        if: github.repository == 'DuarteSantos8/openGym'
         run: node scripts/routines/build.mjs --out "$RUNNER_TEMP/routines"
       - name: Routines tests (validator, build, filters, submit service)
+        if: github.repository == 'DuarteSantos8/openGym'
         run: node --test scripts/routines/routines.test.mjs
 
   # Builds *and runs* the api image targets and the web image. Building alone would not have
