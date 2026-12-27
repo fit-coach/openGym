@@ -62,6 +62,8 @@ COPY trainers ./trainers
 COPY sources ./sources
 ENV NODE_ENV=production
 ENV PORT=3000
+# Kalokinesis fork: the clients read Polish. DEFAULT_LANG in .env still wins.
+ENV DEFAULT_LANG=pl
 EXPOSE 3000
 CMD ["node", "server.js"]
 

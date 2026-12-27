@@ -287,6 +287,19 @@ export function createOrgStore({ file, now = Date.now, leadMode = 'row' } = {}) 
         return { grant: t, lead };
       });
     },
+    /** Kalokinesis fork: a client who signed up with a trainer's own invite is their client at once.
+     *  They agreed to it on paper, not on the consent screen, so no consent record is written that
+     *  would say otherwise; `source` says where the connection came from. */
+    connectInvited({ memberId, trainerId, scopes }) {
+      if (!isFreeTrainer(trainerId) || memberId === trainerId) return null;
+      if (org.grants.some(g => g.memberId === memberId && g.kind === 'trainer' && g.granteeId === trainerId && g.status !== 'ended')) return null;
+      return mutate(o => {
+        const g = { id: id('gr_'), memberId, kind: 'trainer', granteeId: trainerId, gymId: null, scopes: cleanScopes(scopes),
+          status: 'active', source: 'invite', created: now(), updated: now() };
+        o.grants.push(g);
+        return g;
+      });
+    },
     /** The trainer confirms or turns down a pending connection. */
     answer(trainerId, grantId, yes) {
       return mutate(o => {

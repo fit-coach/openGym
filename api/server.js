@@ -55,6 +55,7 @@ import { createNotify } from './trainers/notify.js';
 import { createClientComments } from './trainers/client-comments.js';
 import { createMailer } from './trainers/mail.js';
 import { OrgError } from './trainers/org-store.js';
+import { TRAINER_DEFAULTS } from './trainers/scopes.js';
 import { nutritionSourceFrom } from './sources/nutrition.js';
 import { createPermissions } from './permissions.js';
 import { createShareLog } from './share-log.js';
@@ -135,6 +136,9 @@ const DEFAULT_LANG = (() => {
   console.warn(`DEFAULT_LANG "${v.slice(0, 40)}" is not a language tag such as pt-BR or de — ignored`);
   return '';
 })();
+// Kalokinesis fork: what the server writes to someone (a push, a comment email) is in the language
+// their app shows; a copy that never picked one is in DEFAULT_LANG, whatever its `lang` says.
+const langOfState = S => (DEFAULT_LANG && (!S || S.langAuto === true) ? DEFAULT_LANG : S?.lang || 'en');
 // Whether the address a request came from may be read from the headers a proxy sets. Only the
 // sign-in throttle asks (limitAddress below); the bundled compose file sets it, because the API
 // is reachable there only through the web container, which overwrites those headers.
@@ -610,7 +614,7 @@ function nudgeTick(user, S, now) {
   console.log('nudge firing', user.id, rid);
   user.lastNudge = now.date;
   saveDb();
-  sendPush(user.id, nudgePush(S.lang, toneOf(S.reminder), routine, now.date));
+  sendPush(user.id, nudgePush(langOfState(S), toneOf(S.reminder), routine, now.date));
 }
 // What the tick needs to know before it reads a whole state: the reminder settings and whether
 // the Coach was agreed to, kept per user against the state file's mtime and size. The state cache
@@ -700,7 +704,7 @@ setInterval(() => {
       console.log('reminder firing', user.id, rid);
       user.lastReminder = now.date;
       saveDb();
-      sendPush(user.id, dayReminderPush(S.lang, routine));
+      sendPush(user.id, dayReminderPush(langOfState(S), routine));
     } catch (e) {
       console.error('reminder tick', user.id, e);
     }
@@ -1748,6 +1752,7 @@ const passwordRoutes = {
     claimFirstAdmin(req, user);
     db.users.push(user);
     saveDb();
+    connectInvited(user, inv);
     audit(req, 'auth.register.ok', { user, msg: inv ? inv.code + ' · password' : 'password' });
     json(res, 200, { user: publicUser(user) }, { 'Set-Cookie': sessionCookie(user) });
   },
@@ -2404,12 +2409,27 @@ function dataWritable() {
 // The trainer feature's routes (docs/TRAINERS.md): roles and consent (trainers/routes.js) and the
 // dashboard on top of it (trainers/dashboard-routes.js), sharing one guard and one sharing log.
 const NUTRITION = nutritionSourceFrom(process.env);
-const trainerNotify = createNotify({ log: shareLog, sendPush: (uid, p) => sendPush(uid, p), langOf: uid => readStateCached(uid)?.lang || 'en' });
+const trainerNotify = createNotify({ log: shareLog, sendPush: (uid, p) => sendPush(uid, p), langOf: uid => langOfState(readStateCached(uid)) });
 // Kalokinesis fork: a member's comments for their trainer, by email (trainers/client-comments.js).
 const clientComments = createClientComments({ org, perms, log: shareLog, mail: createMailer({ file: path.join(DATA, 'mail.json') }),
-  userById: id => db.users.find(u => u.id === id) || null, isAdmin, langOf: uid => readStateCached(uid)?.lang || 'en', sendPush: (uid, p) => sendPush(uid, p),
+  userById: id => db.users.find(u => u.id === id) || null, isAdmin, langOf: uid => langOfState(readStateCached(uid)), sendPush: (uid, p) => sendPush(uid, p),
   linkFor: id => APP_ORIGIN + '/#/trainer/m/' + encodeURIComponent(id) });
 if (TRAINERS) setInterval(() => { clientComments.retry().catch(e => console.error('comment mail', e.message)); }, 2 * 60000).unref();
+// Kalokinesis fork: whoever signs up with a trainer's invite code is connected to that trainer, who
+// may change their plan; the client reads it in the app and can change or end it there.
+// INVITE_CONNECTS=0 turns it off.
+const INVITE_CONNECTS = !/^(0|false|no|off)$/i.test(process.env.INVITE_CONNECTS || '');
+function connectInvited(user, invite) {
+  if (!TRAINERS || !INVITE_CONNECTS || !invite?.createdBy) return;
+  try {
+    const trainer = db.users.find(u => u.id === invite.createdBy && !u.disabled);
+    const g = trainer && org.connectInvited({ memberId: user.id, trainerId: trainer.id, scopes: { ...TRAINER_DEFAULTS, plans: 'apply' } });
+    if (!g) return;
+    const actor = { kind: 'trainer', id: trainer.id, name: trainer.name };
+    shareLog.append(user.id, { ev: 'grant.invite', actor, grantId: g.id });
+    trainerNotify.notice(user.id, 'connected', { from: actor, names: [trainer.name], grantId: g.id });
+  } catch (e) { console.error('invite connect', e); }   // the account is made either way
+}
 const trainerRolesOf = uid => {
   const r = org.rolesOf(uid);
   return { trainer: r.freeTrainer || r.staff.some(x => x.role === 'trainer' && org.activeGym(x.gymId)), lead: r.staff.some(x => x.role === 'lead' && org.activeGym(x.gymId)) };
@@ -2746,6 +2766,7 @@ const routes = {
       created: user.created, lastUsed: user.created
     });
     saveDb();
+    connectInvited(user, invite);
     audit(req, 'auth.register.ok', { user, msg: invite ? invite.code : null });
     json(res, 200, { user: publicUser(user) }, { 'Set-Cookie': sessionCookie(user) });
   },

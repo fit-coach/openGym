@@ -441,3 +441,33 @@ test('a comment for the trainer flags the member until the trainer opens them', 
   assert.equal((await h.call('u_lea', 'GET', '/api/sharing/comments')).body.comments[0].ex, 'bench');
   assert.equal((await h.call('u_lea', 'GET', '/api/sharing/export')).body.comments.length, 1);
 });
+
+// Kalokinesis fork: an invite code made by a trainer connects whoever signs up with it.
+test('signing up with a trainer’s invite connects at once, in the language of the instance', async t => {
+  const on = { INVITE_ONLY: '1', PASSWORD_LOGIN: '1', DEFAULT_LANG: 'pl' };
+  const signUp = async (h, name) => {
+    const { invite } = (await h.call('u_admin', 'POST', '/api/admin/invites/new', { note: name })).body;
+    const r = await h.call(null, 'POST', '/api/register/password', { name, password: 'long enough password 42', code: invite.code });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    return r.body.user.id;
+  };
+  const h = await start(t, on);
+  const before = await signUp(h, 'Early');
+  assert.equal((await h.call(before, 'GET', '/api/sharing')).body.connections.length, 0, 'the inviter trains nobody yet');
+  await h.call('u_admin', 'POST', '/api/admin/user/trainer', { id: 'u_admin', free: true });
+  const id = await signUp(h, 'Nowy');
+  const { connections } = (await h.call(id, 'GET', '/api/sharing')).body;
+  assert.equal(connections.length, 1);
+  assert.equal(connections[0].status, 'active');
+  assert.equal(connections[0].trainer.name, 'Adam');
+  assert.equal(connections[0].scopes.plans, 'apply');
+  assert.deepEqual(['measurements', 'photos', 'notes'].map(c => connections[0].scopes[c]), ['off', 'off', 'off']);
+  assert.equal((await h.call('u_admin', 'GET', '/api/trainer/members')).body.members[0].member.name, 'Nowy');
+  assert.equal((await h.call(id, 'GET', '/api/sharing/inbox')).body.items[0].notice, 'connected');
+  const rec = (await h.call(id, 'GET', '/api/sharing/export')).body;
+  assert.equal((rec.consents || []).length, 0, 'no consent is claimed that nobody gave in the app');
+  assert.equal((await h.call(id, 'POST', '/api/sharing/disconnect', { id: connections[0].id })).status, 200);
+  const off = await start(t, { ...on, INVITE_CONNECTS: '0' });
+  await off.call('u_admin', 'POST', '/api/admin/user/trainer', { id: 'u_admin', free: true });
+  assert.equal((await off.call(await signUp(off, 'Nowy'), 'GET', '/api/sharing')).body.connections.length, 0);
+});

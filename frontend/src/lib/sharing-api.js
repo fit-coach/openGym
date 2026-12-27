@@ -51,6 +51,7 @@ export function logLine(e) {
   switch (e?.ev) {
     case 'grant.create': return t('You connected {0}', who(e.peer))
     case 'grant.accept': return t('{0} said yes', who(e.actor))
+    case 'grant.invite': return t('{0} is connected', who(e.actor)) // Kalokinesis fork: signed up with their invite
     case 'grant.decline': return t('{0} said no', who(e.actor))
     case 'grant.update': return t('You changed what you share')
     case 'grant.end': return e.actor?.kind === 'self' ? t('You ended the connection with {0}', who(e.peer)) : t('{0} ended the connection', who(e.actor))
