@@ -1,0 +1,15 @@
+{
+  "id": "90156",
+  "name": "unoszenie kettla stopą leżąc",
+  "bodyPart": "upper legs",
+  "equipment": "kettlebell",
+  "target": "hip flexors",
+  "secondaryMuscles": [
+    "quadriceps",
+    "shins"
+  ],
+  "category": "strength",
+  "description": "",
+  "instructions": [],
+  "textSource": "kalokinesis"
+}
